@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run evaluate_train.sh and evaluate_test.sh against existing checkpoint artifacts; populate scores_train/test."
+notes: "Even/odd artifact split; 19 train metric values, 19 test metric values; method IDs match exactly. Proposed top1 train/test 75.24/75.708, top5 92.368/92.36, completeness errors stable near 2.13e-4 abs and 4.08e-5 rel. Caveat: baseline has no concept metrics because its artifacts contain no concept fields."
