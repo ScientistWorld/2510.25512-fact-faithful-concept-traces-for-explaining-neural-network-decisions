@@ -7,6 +7,8 @@ import sys
 from pathlib import Path
 
 import torch
+from torch import nn
+from torch.nn import functional as F
 from torch.utils.data import DataLoader
 from tqdm import tqdm
 
@@ -19,8 +21,136 @@ sys.path.insert(0, str(FACT_ROOT))
 sys.path.insert(0, str(BCOS_ROOT))
 
 from data.imagenet_subset import build_imagenet_subset  # noqa: E402
-from fact.training.saes import MyBiasFreeTopKSAE, assert_no_bias  # noqa: E402
-from fact.utils.utils import assign_sae_hook, features_and_weights_sae  # noqa: E402
+
+
+class BiasFreeTopKSAE(nn.Module):
+    """Bias-free TopK SAE used by FaCT, compatible with the released checkpoints."""
+
+    def __init__(self, activation_dim: int, dict_size: int, k: int):
+        super().__init__()
+        self.activation_dim = activation_dim
+        self.dict_size = dict_size
+        self.k = k
+        self.encoder = nn.Linear(activation_dim, dict_size, bias=False)
+        self.decoder = nn.Linear(dict_size, activation_dim, bias=False)
+        self.register_buffer("b_dec", torch.zeros(activation_dim), persistent=True)
+
+    def encode(self, x: torch.Tensor) -> torch.Tensor:
+        post_relu = F.relu(self.encoder(x - self.b_dec))
+        topk = post_relu.topk(self.k, sorted=False, dim=-1)
+        encoded = torch.zeros_like(post_relu)
+        return encoded.scatter_(dim=-1, index=topk.indices, src=topk.values)
+
+    def decode(self, x: torch.Tensor) -> torch.Tensor:
+        return self.decoder(x)
+
+
+def assert_no_bias(sae: BiasFreeTopKSAE) -> bool:
+    if sae.encoder.bias is not None or sae.decoder.bias is not None:
+        raise AssertionError("FaCT SAE must be bias-free")
+    if not torch.allclose(sae.b_dec, torch.zeros_like(sae.b_dec)):
+        raise AssertionError("FaCT SAE decoder bias must be zero")
+    return True
+
+
+def assign_sae_hook(model: nn.Module, layer_name: str, sae: BiasFreeTopKSAE):
+    def hook_fn(_module, _inputs, output):
+        torch.set_grad_enabled(True)
+        model.hook_storage = {}
+        model.hook_storage["intermediate_output"] = output
+        output.retain_grad()
+
+        if output.ndim == 3:
+            is_vit = True
+            b, h, c = output.shape
+            w = 1
+            output_flat = output.flatten(0, 1)
+        else:
+            is_vit = False
+            b, c, h, w = output.shape
+            output_flat = output.moveaxis(1, -1).flatten(0, 2)
+
+        acts = sae.encode(output_flat)
+        acts.retain_grad()
+        reconstruction = sae.decode(acts)
+        if is_vit:
+            reconstruction = reconstruction.reshape(b, h, c)
+        else:
+            reconstruction = reconstruction.reshape(b, h, w, c).moveaxis(-1, 1)
+        reconstruction.retain_grad()
+
+        model.hook_storage["intermediate_acts"] = acts
+        model.hook_storage["intermediate_rec"] = reconstruction
+        model.hook_storage["intermediate_err"] = output - reconstruction.detach()
+        model.hook_storage["feature_shape"] = (b, h, w, is_vit)
+        return reconstruction
+
+    for name, module in model.named_modules():
+        if name == layer_name:
+            return module.register_forward_hook(hook_fn)
+    return None
+
+
+def features_and_weights_sae(images, model, sae, labels):
+    all_logits = []
+    all_logits_to_explain = []
+    all_p_contribs = []
+    all_p_presence = []
+    all_l2_errors = []
+    all_correct_indices = []
+
+    with model.explanation_mode():
+        img = images.cuda(non_blocking=True)
+        img.requires_grad = True
+        logits = model(img)
+        if hasattr(model, "logit_layer"):
+            logits = logits - model.logit_layer.logit_bias
+        if logits.ndim > 2:
+            logits = F.adaptive_avg_pool2d(logits, (1, 1)).flatten(-3)
+        preds = logits.argmax(dim=-1).detach().cpu()
+        logits_to_explain = logits[range(len(logits)), preds]
+
+        storage = model.hook_storage
+        b, h, w, is_vit = storage["feature_shape"]
+        sae_acts = storage["intermediate_acts"]
+        sae_rec = storage["intermediate_rec"]
+        sae_err = storage["intermediate_err"]
+
+        logits_to_explain.sum(dim=0).backward(inputs=[sae_acts, sae_rec], retain_graph=False, create_graph=False)
+        rec_logits = (sae_rec.grad.detach() * sae_rec).flatten(1).sum(1)
+        p_contribs = (sae_acts.grad.detach() * sae_acts).reshape(b, h, w, sae_acts.shape[1]).sum((1, 2))
+        p_presence = sae_acts.reshape(b, h, w, sae_acts.shape[1]).sum((1, 2))
+
+        if not (is_vit or torch.allclose(rec_logits.detach(), logits_to_explain.detach(), atol=1e-1)):
+            print(
+                "Warning: high B-cos reconstruction-logit error",
+                (rec_logits.detach() - logits_to_explain.detach()).abs().max().item(),
+            )
+        if not torch.allclose(p_contribs.detach().sum(1), rec_logits.detach(), atol=1e-2):
+            print(
+                "Warning: high concept completeness error",
+                (p_contribs.detach().sum(1) - rec_logits.detach()).abs().max().item(),
+            )
+        assert_no_bias(sae)
+
+        all_logits.append(logits.detach())
+        all_logits_to_explain.append(logits_to_explain.detach())
+        all_p_contribs.append(p_contribs.detach())
+        all_p_presence.append(p_presence.detach())
+        all_l2_errors.append(sae_err.detach().pow(2).sum(dim=-1 if is_vit else 1).sqrt())
+        all_correct_indices.append(torch.where(preds == labels)[0].detach().cpu())
+        sae_acts.grad = None
+        sae_rec.grad = None
+        model.hook_storage = {}
+
+    return {
+        "logits": torch.cat(all_logits, dim=0),
+        "logits_to_explain": torch.cat(all_logits_to_explain, dim=0),
+        "p_contribs": torch.cat(all_p_contribs, dim=0),
+        "p_presence": torch.cat(all_p_presence, dim=0),
+        "l2_errors": torch.cat(all_l2_errors, dim=0),
+        "correct_indices": torch.cat(all_correct_indices, dim=0),
+    }
 
 
 def load_bcos_model(arch: str, repo: Path):
@@ -35,9 +165,12 @@ def load_sae(checkpoint_path: Path, nr_concepts: int, sparsity: int):
     n_components, act_dim = checkpoint["encoder.weight"].shape
     if n_components != nr_concepts:
         raise ValueError(f"checkpoint has {n_components} concepts, expected {nr_concepts}")
-    sae = MyBiasFreeTopKSAE(activation_dim=act_dim, dict_size=n_components, k=sparsity)
-    sae.feats_per_img = None
-    sae.load_state_dict(checkpoint)
+    sae = BiasFreeTopKSAE(activation_dim=act_dim, dict_size=n_components, k=sparsity)
+    missing, unexpected = sae.load_state_dict(checkpoint, strict=False)
+    if unexpected:
+        raise ValueError(f"unexpected SAE checkpoint keys: {unexpected}")
+    if missing and missing != ["b_dec"]:
+        raise ValueError(f"missing SAE checkpoint keys: {missing}")
     sae.cuda().eval()
     assert_no_bias(sae)
     return sae
@@ -54,7 +187,7 @@ def run(args: argparse.Namespace) -> None:
 
     model = load_bcos_model(args.arch, Path(args.bcos_repo))
     sae = load_sae(Path(args.sae_checkpoint), args.nr_concepts, args.sparsity)
-    hook = assign_sae_hook(model, args.layer, sae, with_grad=True)
+    hook = assign_sae_hook(model, args.layer, sae)
     if hook is None:
         raise ValueError(f"layer {args.layer!r} was not found in {args.arch}")
 
@@ -90,8 +223,6 @@ def run(args: argparse.Namespace) -> None:
             model,
             sae,
             labels=labels,
-            force_label=False,
-            with_graph=False,
         )
         logits = ret["logits"].detach().cpu()
         p_contribs = ret["p_contribs"].detach().cpu()

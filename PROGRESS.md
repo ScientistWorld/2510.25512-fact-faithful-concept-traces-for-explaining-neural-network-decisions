@@ -18,6 +18,10 @@ ImageNet cannot be redistributed directly. On this machine, `data/downloads/imag
 
 The first GPU smoke job failed before running inference because the B-cos checkpoint was cached at `data/downloads/torch/checkpoints/`, while `torch.hub` expects `$TORCH_HOME/hub/checkpoints/`. The cache path and checks have been corrected.
 
+The second GPU smoke job ran the baseline successfully, then failed while importing the official SAE class because `nnsight` attempted to create `/usr/local/lib/python3.11/site-packages/nnsight/nnsight.log` on a read-only overlay. The method runner now implements the same bias-free TopK SAE and contribution hook directly, matching the paper's computational steps without importing `dictionary-learning` at inference time.
+
+The patched runner compiles locally, all shell scripts pass syntax checks, and `python validate.py --reference-only` passes. The next job reuses the same offline data/model artifacts and should exercise the direct FaCT inference path plus scoring.
+
 ## Deviations from Paper
 
 The first job evaluates a deterministic ImageNet validation subset instead of the full 50,000-image validation set to keep the smoke/core run within a short test allocation. The method itself is unchanged: the B-cos model, bias-free TopK SAE, hook placement, concept count, and sparsity match the paper's released DenseNet-121 Block 4/4 configuration.

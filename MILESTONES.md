@@ -10,9 +10,14 @@
 - Downloaded the released FaCT SAE checkpoint and B-cos DenseNet-121 weight into `data/downloads/` for offline compute jobs.
 - Implemented baseline, method, evaluation, scoring metadata, environment setup, and job scripts.
 
-### [2026-05-27 21:03] - none
+### [2026-05-27 20:55] - none
 - First GPU smoke job failed before inference because the B-cos weight was placed in the wrong Torch Hub cache directory.
 - Updated the cache path to `$TORCH_HOME/hub/checkpoints/` and prepared a retry.
+
+### [2026-05-27 20:58] - none
+- Second GPU smoke job successfully ran the B-cos baseline on the target subset and wrote baseline artifacts.
+- FaCT import failed before method inference because `dictionary-learning` imports `nnsight`, which tries to write a log under read-only `site-packages`.
+- Replaced the runtime dependency on `dictionary-learning` with an in-runner implementation of the paper's bias-free TopK SAE, SAE hook, and gradient-times-activation contribution computation.
 
 ## Stop Justification
 - Not stopped. A GPU job is being submitted to verify the method end-to-end and produce `scoring/scores.json`.
