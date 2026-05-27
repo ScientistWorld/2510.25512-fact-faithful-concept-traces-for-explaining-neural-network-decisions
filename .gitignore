@@ -230,3 +230,6 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Upstream FaCT C2 example images are not needed for reproduction.
+method/FaCT/C2Score-minimal/dummy_dir/

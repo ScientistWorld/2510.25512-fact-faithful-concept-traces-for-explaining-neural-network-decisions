@@ -1,0 +1,42 @@
+{
+  "experiments": {
+    "imagenet_accuracy_faithfulness_densenet121": {
+      "description": "ImageNet DenseNet-121 Block 4/4 FaCT run: preserve B-cos accuracy while decomposing logits into sparse bias-free concepts.",
+      "weight": 1.0,
+      "primary_metric": "top1_accuracy",
+      "metrics": {
+        "top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "top5_accuracy": {"higher_is_better": true, "coefficient": 0.2},
+        "num_samples": {"higher_is_better": true, "coefficient": 0.0},
+        "concept_completeness_abs_error": {"higher_is_better": false, "coefficient": -0.5},
+        "concept_completeness_rel_error": {"higher_is_better": false, "coefficient": -0.5},
+        "presence_l0_mean": {"higher_is_better": false, "coefficient": -0.05},
+        "signed_contribution_l0_mean": {"higher_is_better": false, "coefficient": -0.05},
+        "sae_reconstruction_l2_mean": {"higher_is_better": false, "coefficient": -0.1},
+        "nr_concepts": {"higher_is_better": false, "coefficient": -0.05},
+        "topk_sparsity": {"higher_is_better": false, "coefficient": -0.05}
+      },
+      "results": {
+        "bcos_densenet121_long": {
+          "type": "baseline",
+          "top1_accuracy": 77.302,
+          "top5_accuracy": 93.234,
+          "num_samples": 50000
+        },
+        "fact_densenet121_norm5": {
+          "type": "proposed",
+          "top1_accuracy": 76.0,
+          "top5_accuracy": 92.0,
+          "num_samples": 50000,
+          "concept_completeness_abs_error": 0.0,
+          "concept_completeness_rel_error": 0.0,
+          "presence_l0_mean": 16.0,
+          "signed_contribution_l0_mean": 16.0,
+          "sae_reconstruction_l2_mean": 0.0,
+          "nr_concepts": 16384,
+          "topk_sparsity": 16
+        }
+      }
+    }
+  }
+}

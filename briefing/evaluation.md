@@ -1,15 +1,7 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+The core experiment compares a concept-explaining classifier against the same backbone without concept insertion on an ImageNet validation subset. The evaluator reads artifacts written by the method and baseline runs, then writes `scoring/scores.json`.
 
-## Metrics
+Primary benefit metrics are top-1 and top-5 classification accuracy. Constraint metrics check that the explanation remains sparse and faithful: concept contribution sums should match the explained logit, the evaluated concept count and TopK sparsity should stay fixed, and reconstruction error should be tracked.
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
-
-## Baselines and Targets
-
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
-
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+The paper also evaluates concept consistency with the C2-score and concept deletion curves. Those are documented as extension targets after the first core run is established.

@@ -16,4 +16,16 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+  --extra-index-url https://download.pytorch.org/whl/cu126 \
+  torch==2.6.0 \
+  torchvision==0.21.0 \
+  dictionary-learning==0.1.0 \
+  numpy \
+  pillow \
+  imageio \
+  matplotlib \
+  rich \
+  tqdm \
+  einops \
+  wandb
