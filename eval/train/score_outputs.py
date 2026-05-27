@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -63,6 +64,58 @@ def mean(values: list[float]) -> float:
     return sum(values) / len(values)
 
 
+def percentile(values: list[float], pct: float) -> float:
+    if not values:
+        raise ValueError("cannot compute a percentile of an empty list")
+    ordered = sorted(values)
+    if len(ordered) == 1:
+        return ordered[0]
+    rank = (len(ordered) - 1) * pct
+    low = math.floor(rank)
+    high = math.ceil(rank)
+    if low == high:
+        return ordered[low]
+    return ordered[low] * (high - rank) + ordered[high] * (rank - low)
+
+
+def top1_correct(record: dict[str, Any]) -> bool:
+    if "pred" in record and "label" in record:
+        return int(record["pred"]) == int(record["label"])
+    return bool(record["top1_correct"])
+
+
+def top5_correct(record: dict[str, Any]) -> bool:
+    if "top5" in record and "label" in record:
+        return int(record["label"]) in [int(item) for item in record["top5"]]
+    if "top5_indices" in record and "label" in record:
+        return int(record["label"]) in [int(item) for item in record["top5_indices"]]
+    return bool(record["top5_correct"])
+
+
+def macro_accuracy(records: list[dict[str, Any]], correct_key) -> float | None:
+    by_label: dict[int, list[float]] = {}
+    for record in records:
+        if "label" not in record:
+            return None
+        by_label.setdefault(int(record["label"]), []).append(1.0 if correct_key(record) else 0.0)
+    if not by_label:
+        return None
+    return 100.0 * mean([mean(values) for values in by_label.values()])
+
+
+def completeness_abs_error(record: dict[str, Any]) -> float:
+    if "explained_logit" in record and "concept_contrib_sum" in record:
+        return abs(float(record["explained_logit"]) - float(record["concept_contrib_sum"]))
+    return float(record["completeness_abs_error"])
+
+
+def completeness_rel_error(record: dict[str, Any]) -> float:
+    if "explained_logit" in record and "concept_contrib_sum" in record:
+        denom = max(abs(float(record["explained_logit"])), 1e-12)
+        return completeness_abs_error(record) / denom
+    return float(record["completeness_rel_error"])
+
+
 def score_method(method_dir: Path) -> dict[str, float | int]:
     metrics_payload = read_json(method_dir / "metrics.json")
     full_metrics = metrics_payload.get("metrics", {})
@@ -71,24 +124,46 @@ def score_method(method_dir: Path) -> dict[str, float | int]:
         raise ValueError(f"no {SLICE} records found in {method_dir / 'predictions.jsonl'}")
 
     scored: dict[str, float | int] = {
-        "top1_accuracy": 100.0 * mean([1.0 if record["top1_correct"] else 0.0 for record in records]),
-        "top5_accuracy": 100.0 * mean([1.0 if record["top5_correct"] else 0.0 for record in records]),
+        "top1_accuracy": 100.0 * mean([1.0 if top1_correct(record) else 0.0 for record in records]),
+        "top5_accuracy": 100.0 * mean([1.0 if top5_correct(record) else 0.0 for record in records]),
         "num_samples": len(records),
     }
 
-    if all("completeness_abs_error" in record for record in records):
-        scored["concept_completeness_abs_error"] = mean(
-            [float(record["completeness_abs_error"]) for record in records]
-        )
+    macro_top1 = macro_accuracy(records, top1_correct)
+    macro_top5 = macro_accuracy(records, top5_correct)
+    if macro_top1 is not None:
+        scored["macro_top1_accuracy"] = macro_top1
+    if macro_top5 is not None:
+        scored["macro_top5_accuracy"] = macro_top5
+
+    if all(("explained_logit" in record and "concept_contrib_sum" in record) or "completeness_abs_error" in record for record in records):
+        abs_errors = [completeness_abs_error(record) for record in records]
+        scored["concept_completeness_abs_error"] = mean(abs_errors)
+        scored["concept_completeness_abs_error_p95"] = percentile(abs_errors, 0.95)
     elif "concept_completeness_abs_error" in full_metrics:
         scored["concept_completeness_abs_error"] = float(full_metrics["concept_completeness_abs_error"])
 
-    if all("completeness_rel_error" in record for record in records):
-        scored["concept_completeness_rel_error"] = mean(
-            [float(record["completeness_rel_error"]) for record in records]
-        )
+    if all(("explained_logit" in record and "concept_contrib_sum" in record) or "completeness_rel_error" in record for record in records):
+        rel_errors = [completeness_rel_error(record) for record in records]
+        scored["concept_completeness_rel_error"] = mean(rel_errors)
+        scored["concept_completeness_rel_error_p95"] = percentile(rel_errors, 0.95)
     elif "concept_completeness_rel_error" in full_metrics:
         scored["concept_completeness_rel_error"] = float(full_metrics["concept_completeness_rel_error"])
+
+    if all("presence_l0" in record for record in records):
+        scored["presence_l0_mean"] = mean([float(record["presence_l0"]) for record in records])
+    elif "presence_l0_mean" in full_metrics:
+        scored["presence_l0_mean"] = float(full_metrics["presence_l0_mean"])
+
+    if all("signed_contribution_l0" in record for record in records):
+        scored["signed_contribution_l0_mean"] = mean([float(record["signed_contribution_l0"]) for record in records])
+    elif "signed_contribution_l0_mean" in full_metrics:
+        scored["signed_contribution_l0_mean"] = float(full_metrics["signed_contribution_l0_mean"])
+
+    if all("sae_reconstruction_l2" in record for record in records):
+        scored["sae_reconstruction_l2_mean"] = mean([float(record["sae_reconstruction_l2"]) for record in records])
+    elif "sae_reconstruction_l2_mean" in full_metrics:
+        scored["sae_reconstruction_l2_mean"] = float(full_metrics["sae_reconstruction_l2_mean"])
 
     if "nr_concepts" in full_metrics:
         scored["nr_concepts"] = int(full_metrics["nr_concepts"])

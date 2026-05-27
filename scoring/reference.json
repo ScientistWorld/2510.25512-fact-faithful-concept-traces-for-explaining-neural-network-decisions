@@ -5,13 +5,76 @@
       "weight": 1.0,
       "primary_metric": "top1_accuracy",
       "metrics": {
-        "top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "top5_accuracy": {"higher_is_better": true, "coefficient": 0.2},
-        "num_samples": {"higher_is_better": true, "coefficient": 0.0},
-        "concept_completeness_abs_error": {"higher_is_better": false, "coefficient": -0.5},
-        "concept_completeness_rel_error": {"higher_is_better": false, "coefficient": -0.5},
-        "nr_concepts": {"higher_is_better": false, "coefficient": -0.05},
-        "topk_sparsity": {"higher_is_better": false, "coefficient": -0.05}
+        "top1_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Headline ImageNet classification accuracy computed from predicted and true labels when available."
+        },
+        "top5_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.15,
+          "description": "Secondary ImageNet classification accuracy using top-5 predictions when available."
+        },
+        "macro_top1_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Per-class averaged top-1 accuracy to catch class-skewed shortcut behavior."
+        },
+        "macro_top5_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Per-class averaged top-5 accuracy to catch class-skewed shortcut behavior."
+        },
+        "num_samples": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Audit field recording how many prediction records were scored in the slice."
+        },
+        "concept_completeness_abs_error": {
+          "higher_is_better": false,
+          "coefficient": -0.35,
+          "description": "Mean absolute mismatch between the explained logit and summed concept contributions."
+        },
+        "concept_completeness_abs_error_p95": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "95th percentile absolute completeness error, added to expose tail failures hidden by the mean."
+        },
+        "concept_completeness_rel_error": {
+          "higher_is_better": false,
+          "coefficient": -0.35,
+          "description": "Mean relative mismatch between the explained logit and summed concept contributions."
+        },
+        "concept_completeness_rel_error_p95": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "95th percentile relative completeness error, added to expose tail failures hidden by the mean."
+        },
+        "presence_l0_mean": {
+          "higher_is_better": false,
+          "coefficient": -0.05,
+          "description": "Mean number of active concepts present per example, penalizing dense concept explanations."
+        },
+        "signed_contribution_l0_mean": {
+          "higher_is_better": false,
+          "coefficient": -0.05,
+          "description": "Mean number of nonzero signed concept contributions per example, penalizing dense logit decompositions."
+        },
+        "sae_reconstruction_l2_mean": {
+          "higher_is_better": false,
+          "coefficient": -0.02,
+          "description": "Mean sparse-autoencoder reconstruction error for the explained feature representation."
+        },
+        "nr_concepts": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Audit field for the concept dictionary size used by the artifact."
+        },
+        "topk_sparsity": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Audit field for the configured TopK sparsity used by the artifact."
+        }
       },
       "results": {
         "bcos_densenet121_long": {

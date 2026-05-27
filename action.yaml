@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Improvements: recomputed raw top1/completeness fields, added macro and tail metrics, expanded reference metric descriptions, made fixed config fields audit-only. Notes: top5 still falls back to derived flags when raw top5 indices are absent; see DESIGN_NOTES.md."
