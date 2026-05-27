@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Even/odd deterministic prediction-record split; existing 7 metrics scored on each slice when available; scripts written, scores produced later."
+notes: ""
