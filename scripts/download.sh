@@ -1,17 +1,15 @@
 #!/bin/bash
 # Download all code and model artifacts needed before submitting jobs.
 #
-# Estimated download size: ~170 MB for FaCT/B-cos code and weights.
-# ImageNet validation images are not redistributed by this script because of
-# licensing. Provide an existing ImageFolder tree with IMAGENET_ROOT=/path/to/imagenet
-# containing val/ and train/ when running this script on a fresh machine.
+# Estimated download size: ~6.5 GB for ImageNet validation plus ~170 MB for
+# FaCT/B-cos code and weights.
 
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-mkdir -p data/downloads/fact_checkpoints data/downloads/torch/hub/checkpoints
+mkdir -p data/downloads/fact_checkpoints data/downloads/torch/hub/checkpoints data/downloads/imagenet
 
 if [ ! -d data/downloads/B-cos-v2 ]; then
   git clone --depth 1 https://github.com/B-cos/B-cos-v2.git data/downloads/B-cos-v2
@@ -29,17 +27,27 @@ if [ ! -e "$BCOS_CKPT" ]; then
     https://github.com/B-cos/B-cos-v2/releases/download/v0.0.1-weights/densenet_121_long-5175461597.pth
 fi
 
-if [ ! -e data/downloads/imagenet ]; then
-  if [ -n "${IMAGENET_ROOT:-}" ] && [ -d "$IMAGENET_ROOT/val" ]; then
-    ln -s "$IMAGENET_ROOT" data/downloads/imagenet
-  else
-    cat >&2 <<'EOF'
-ImageNet is required as an ImageFolder tree at data/downloads/imagenet/val.
-Because ImageNet redistribution is license-restricted, set IMAGENET_ROOT to an
-existing local ImageNet root and rerun this script:
+IMAGENET_DIR="data/downloads/imagenet"
+IMAGENET_VAL="$IMAGENET_DIR/val"
+IMAGENET_TAR="$IMAGENET_DIR/ILSVRC2012_img_val.tar"
+VALPREP="$IMAGENET_DIR/valprep.sh"
 
-  IMAGENET_ROOT=/path/to/imagenet bash scripts/download.sh
-EOF
-    exit 1
+if [ ! -d "$IMAGENET_VAL/n01440764" ]; then
+  mkdir -p "$IMAGENET_VAL"
+
+  if [ ! -e "$IMAGENET_TAR" ]; then
+    curl -L --fail --retry 3 -o "$IMAGENET_TAR" \
+      https://image-net.org/data/ILSVRC/2012/ILSVRC2012_img_val.tar
   fi
+
+  if ! find "$IMAGENET_VAL" -mindepth 1 -maxdepth 1 -name 'ILSVRC2012_val_*.JPEG' -print -quit | grep -q .; then
+    tar -xf "$IMAGENET_TAR" -C "$IMAGENET_VAL"
+  fi
+
+  if [ ! -e "$VALPREP" ]; then
+    curl -L --fail --retry 3 -o "$VALPREP" \
+      https://raw.githubusercontent.com/soumith/imagenetloader.torch/master/valprep.sh
+  fi
+
+  (cd "$IMAGENET_VAL" && bash "$ROOT/$VALPREP")
 fi
