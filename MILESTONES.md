@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -23,5 +23,10 @@
 - Third GPU smoke job reached FaCT checkpoint loading, so the read-only `nnsight` import issue is resolved.
 - The released SAE checkpoint contains metadata keys `k` and `threshold`; updated the loader to validate `k` and ignore metadata before loading weights.
 
+### [2026-05-27 21:04] - core_claim
+- FaCT ran end-to-end on a deterministic 200-image ImageNet validation subset with the released DenseNet-121 `features.norm5` SAE.
+- Reproduced the central claim on this subset: FaCT preserved B-cos top-1 accuracy at 84.5% while producing sparse concept decompositions with mean absolute completeness error 0.000225.
+- `scripts/evaluate.sh` wrote `scoring/scores.json`, and `python validate.py --compare` passed all scoring and structure checks.
+
 ## Stop Justification
-- Not stopped. A GPU job is being submitted to verify the method end-to-end and produce `scoring/scores.json`.
+- Not stopped. A GPU job is being submitted to expand the validated core run to a broader ImageNet subset.

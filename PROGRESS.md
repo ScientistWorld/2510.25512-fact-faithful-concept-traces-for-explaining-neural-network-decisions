@@ -4,13 +4,15 @@
 
 The workspace now contains a faithful FaCT execution path using the official code release. `scripts/method.sh` runs B-cos DenseNet-121 with the released bias-free TopK SAE inserted at `features.norm5`; `scripts/baseline.sh` runs the matching pretrained B-cos baseline; `scripts/evaluate.sh` aggregates output artifacts into `scoring/scores.json`.
 
+The fourth GPU job completed end-to-end. The current reproduction reaches `core_claim`: the actual FaCT computation runs, preserves B-cos accuracy on the evaluated subset, and reports the faithfulness constraints needed to distinguish real concept decomposition from an unconstrained accuracy-only method.
+
 ## Results
 
-No reproduced scores have been produced yet. The first GPU job will run the baseline, run FaCT on the same ImageNet subset, and compare results with `python validate.py --compare`.
+On the deterministic 200-image ImageNet validation subset, the B-cos DenseNet-121 baseline reached 84.5% top-1 and 95.5% top-5 accuracy. FaCT reached 84.5% top-1 and 94.5% top-5 accuracy with mean concept completeness absolute error 0.000225, mean relative error 0.0000413, 16 active SAE features per spatial token, and 16,384 total concepts. `python validate.py --compare` passed.
 
 ## Remaining
 
-Run the submitted GPU job, inspect `scoring/scores.json`, and only then update the milestone. If the core accuracy and completeness checks pass, extend toward C2-score or concept deletion on a small but non-trivial subset.
+The next job expands the default end-to-end reproduction to 5 images per class over all 1,000 ImageNet classes. If that succeeds, the environment should move to `core_claim_plus`; remaining higher milestones would require adding secondary paper evaluations such as C2-score or concept deletion.
 
 ## Issues
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Job entrypoint for the first FaCT reproduction run.
+# Job entrypoint for the expanded FaCT reproduction run.
 
 set -euo pipefail
 
