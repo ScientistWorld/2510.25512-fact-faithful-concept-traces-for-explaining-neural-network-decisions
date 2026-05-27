@@ -1,26 +1,99 @@
+# Overview
+
+This workspace reproduces the core FaCT claim on a practical ImageNet subset: a B-cos DenseNet-121 can be converted into a sparse concept-trace model with small accuracy loss while preserving an exact concept contribution decomposition of the explained logit.
+
+The first runnable target uses the official FaCT repository, released SAE weights, cached B-cos weights, a B-cos baseline, and an evaluator that scores accuracy together with faithfulness and sparsity constraints.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can an image classifier expose human-meaningful internal concepts that explain its decisions while retaining competitive classification accuracy?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Explanations are more useful when the units being explained are consistent concepts rather than arbitrary channels or post-hoc heatmaps. A good benchmark should therefore measure both predictive performance and whether explanations satisfy the structural constraints that make them faithful to the classifier.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution should classify ImageNet images accurately, provide sparse concept-level explanations for the target logit, and preserve a verifiable relationship between the reported concept contributions and the model's actual decision computation.
+
+---
+
+# Method
+
+FaCT inserts a bias-free TopK sparse autoencoder into a pretrained B-cos network at an intermediate layer. Intermediate feature vectors are encoded into nonnegative sparse concept activations, decoded back to the original feature space, and the reconstructed features continue through the remaining classifier.
+
+Because B-cos networks are dynamically linear and the SAE has no encoder, decoder, or reconstruction bias, the explained logit can be decomposed into concept contributions by multiplying each concept activation by its gradient for that logit. The implementation uses the official FaCT code release and the released DenseNet-121 `features.norm5` SAE checkpoint with 16,384 concepts and TopK sparsity 16.
+
+The packaged method runner loads the released SAE checkpoint, inserts the SAE forward hook, evaluates ImageNet images, and writes per-image prediction and faithfulness artifacts.
+
+---
+
+# Evaluation
+
+The core experiment compares a concept-explaining classifier against the same backbone without concept insertion on an ImageNet validation subset. The evaluator reads artifacts written by the method and baseline runs, then writes `scoring/scores.json`.
+
+Primary benefit metrics are top-1 and top-5 classification accuracy. Constraint metrics check that the explanation remains sparse and faithful: concept contribution sums should match the explained logit, the evaluated concept count and TopK sparsity should stay fixed, and reconstruction error should be tracked.
+
+The paper also evaluates concept consistency with the C2-score and concept deletion curves. Those are documented as extension targets after the first core run is established.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 19m | **GPU**: 0.3h
+- **Jobs**: 6 total (3 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-27 20:47] - none
+- Read the paper and identified FaCT's core computation: B-cos backbone, bias-free TopK SAE insertion, reconstruction through the classifier, and gradient-times-activation concept contributions.
+- Cloned the official FaCT code into `method/FaCT` and prepared a wrapper around the released DenseNet-121 `features.norm5` checkpoint.
+- Downloaded the released FaCT SAE checkpoint and B-cos DenseNet-121 weight into `data/downloads/` for offline compute jobs.
+- Implemented baseline, method, evaluation, scoring metadata, environment setup, and job scripts.
+
+### [2026-05-27 20:55] - none
+- First GPU smoke job failed before inference because the B-cos weight was placed in the wrong Torch Hub cache directory.
+- Updated the cache path to `$TORCH_HOME/hub/checkpoints/` and prepared a retry.
+
+### [2026-05-27 20:58] - none
+- Second GPU smoke job successfully ran the B-cos baseline on the target subset and wrote baseline artifacts.
+- FaCT import failed before method inference because `dictionary-learning` imports `nnsight`, which tries to write a log under read-only `site-packages`.
+- Replaced the runtime dependency on `dictionary-learning` with an in-runner implementation of the paper's bias-free TopK SAE, SAE hook, and gradient-times-activation contribution computation.
+
+### [2026-05-27 21:02] - none
+- Third GPU smoke job reached FaCT checkpoint loading, so the read-only `nnsight` import issue is resolved.
+- The released SAE checkpoint contains metadata keys `k` and `threshold`; updated the loader to validate `k` and ignore metadata before loading weights.
+
+### [2026-05-27 21:04] - core_claim
+- FaCT ran end-to-end on a deterministic 200-image ImageNet validation subset with the released DenseNet-121 `features.norm5` SAE.
+- Reproduced the central claim on this subset: FaCT preserved B-cos top-1 accuracy at 84.5% while producing sparse concept decompositions with mean absolute completeness error 0.000225.
+- `scripts/evaluate.sh` wrote `scoring/scores.json`, and `python validate.py --compare` passed all scoring and structure checks.
+
+### [2026-05-27 21:08] - core_claim_plus
+- Expanded the validated run to 5,000 ImageNet validation images covering all 1,000 classes.
+- B-cos baseline reached 76.68% top-1 / 92.74% top-5; FaCT reached 75.28% top-1 / 91.92% top-5 with mean absolute completeness error 0.000215.
+- The larger run remains close to the paper's full-validation reported numbers and preserves the fixed 16-of-16,384 concept constraint.
+
+### [2026-05-27 21:22] - core_claim_plus
+- Ran the main evaluation on the full 50,000-image ImageNet validation split.
+- Reproduced the paper's DenseNet-121 baseline essentially exactly: 77.298% top-1 / 93.242% top-5 versus the paper's 77.302% / 93.234%.
+- FaCT reached 75.474% top-1 / 92.364% top-5 versus the paper's 76.0% / 92.0%, with mean absolute completeness error 0.000213 and the fixed 16-of-16,384 sparse concept setting.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim_plus`.

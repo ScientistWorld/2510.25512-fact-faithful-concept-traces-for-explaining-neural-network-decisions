@@ -39,4 +39,4 @@
 - FaCT reached 75.474% top-1 / 92.364% top-5 versus the paper's 76.0% / 92.0%, with mean absolute completeness error 0.000213 and the fixed 16-of-16,384 sparse concept setting.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the paper's core method and full main ImageNet evaluation are reproduced and packaged. Secondary C2-score and concept-deletion studies remain documented extension targets.
+- Completed at milestone `core_claim_plus`.
