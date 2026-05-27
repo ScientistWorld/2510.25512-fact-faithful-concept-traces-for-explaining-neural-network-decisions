@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 from typing import Any
 
-EXPERIMENT = "imagenet_accuracy_faithfulness_densenet121"
+EXPERIMENT = "imagenet_accuracy_faithfulness"
 
 
 def read_json(path: Path) -> dict:

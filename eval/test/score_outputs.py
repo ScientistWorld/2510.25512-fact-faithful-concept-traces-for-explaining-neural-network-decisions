@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 
-EXPERIMENT = "imagenet_accuracy_faithfulness_densenet121"
+EXPERIMENT = "imagenet_accuracy_faithfulness"
 SLICE = "test"
 
 

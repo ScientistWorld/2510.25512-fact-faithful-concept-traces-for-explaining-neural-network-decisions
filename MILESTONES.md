@@ -4,6 +4,13 @@
 
 ## Progress Log
 
+### [2026-05-27 21:53] - core_claim_plus
+- Completed final verifier pass.
+- Verified URL accessibility, artifact-based evaluation, train/test scoring, import separation, shell syntax, and Python compilation.
+- Renamed the public experiment key to remove architecture-specific leakage from method-agnostic scoring docs.
+- Made the implementation-specific reconstruction metric audit-only so ranking rewards accuracy, sparsity, and contribution completeness rather than a particular implementation detail.
+- Kept milestone at `core_claim_plus`.
+
 ### [2026-05-27 21:48] - core_claim_plus
 - Completed final verification of the packaged research gym.
 - Confirmed `python validate.py --compare`, shell syntax checks, and Python compilation checks pass.

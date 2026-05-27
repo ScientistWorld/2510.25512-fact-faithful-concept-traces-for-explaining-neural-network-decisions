@@ -1,7 +1,7 @@
 {
   "experiments": {
-    "imagenet_accuracy_faithfulness_densenet121": {
-      "description": "ImageNet DenseNet-121 Block 4/4 FaCT run: preserve B-cos accuracy while decomposing logits into sparse bias-free concepts.",
+    "imagenet_accuracy_faithfulness": {
+      "description": "ImageNet concept-explaining classifier run: preserve classification accuracy while decomposing model scores into sparse, complete concept contributions.",
       "weight": 1.0,
       "primary_metric": "top1_accuracy",
       "metrics": {
@@ -62,8 +62,8 @@
         },
         "sae_reconstruction_l2_mean": {
           "higher_is_better": false,
-          "coefficient": -0.02,
-          "description": "Mean sparse-autoencoder reconstruction error for the explained feature representation."
+          "coefficient": 0.0,
+          "description": "Legacy audit field for reconstruction error when a method reports it; not used for ranking because it is implementation-specific."
         },
         "nr_concepts": {
           "higher_is_better": false,

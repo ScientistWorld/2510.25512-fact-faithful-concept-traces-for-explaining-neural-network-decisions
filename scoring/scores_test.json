@@ -6,24 +6,24 @@
     "train_scores": "scoring/scores_train.json"
   },
   "experiments": {
-    "imagenet_accuracy_faithfulness_densenet121": {
+    "imagenet_accuracy_faithfulness": {
       "results": {
         "bcos_densenet121_long": {
           "top1_accuracy": 77.48,
           "top5_accuracy": 93.4,
           "num_samples": 25000,
-          "macro_top1_accuracy": 77.47999999999988,
-          "macro_top5_accuracy": 93.39999999999998
+          "macro_top1_accuracy": 77.47999999999999,
+          "macro_top5_accuracy": 93.4
         },
         "fact_densenet121_norm5": {
           "top1_accuracy": 75.708,
           "top5_accuracy": 92.36,
           "num_samples": 25000,
-          "macro_top1_accuracy": 75.70799999999983,
-          "macro_top5_accuracy": 92.35999999999994,
+          "macro_top1_accuracy": 75.70800000000001,
+          "macro_top5_accuracy": 92.36,
           "concept_completeness_abs_error": 0.00021340457916259765,
           "concept_completeness_abs_error_p95": 0.0005507469177246094,
-          "concept_completeness_rel_error": 4.0795464923053234e-05,
+          "concept_completeness_rel_error": 4.079546492305317e-05,
           "concept_completeness_rel_error_p95": 0.00010202195499715582,
           "presence_l0_mean": 224.29816,
           "signed_contribution_l0_mean": 224.29816,

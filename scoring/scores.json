@@ -1,6 +1,6 @@
 {
   "experiments": {
-    "imagenet_accuracy_faithfulness_densenet121": {
+    "imagenet_accuracy_faithfulness": {
       "results": {
         "bcos_densenet121_long": {
           "top1_accuracy": 77.298,
