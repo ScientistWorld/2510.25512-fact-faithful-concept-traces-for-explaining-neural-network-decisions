@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Retry after teaching the FaCT SAE loader to validate/drop checkpoint metadata keys k and threshold; run baseline, FaCT, evaluation, and validate comparison."
+milestone: core_claim
+notes: "Expand the validated FaCT reproduction to 5 images per class across all 1000 ImageNet classes; rerun baseline, FaCT, evaluation, and validate comparison."
