@@ -162,6 +162,10 @@ def load_bcos_model(arch: str, repo: Path):
 def load_sae(checkpoint_path: Path, nr_concepts: int, sparsity: int):
     checkpoint = torch.load(checkpoint_path, map_location="cpu")
     checkpoint.pop("log", None)
+    checkpoint_k = checkpoint.pop("k", None)
+    if checkpoint_k is not None and int(checkpoint_k) != sparsity:
+        raise ValueError(f"checkpoint uses TopK={int(checkpoint_k)}, expected {sparsity}")
+    checkpoint.pop("threshold", None)
     n_components, act_dim = checkpoint["encoder.weight"].shape
     if n_components != nr_concepts:
         raise ValueError(f"checkpoint has {n_components} concepts, expected {nr_concepts}")
