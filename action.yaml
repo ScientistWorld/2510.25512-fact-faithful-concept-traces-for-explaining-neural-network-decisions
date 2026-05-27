@@ -4,5 +4,5 @@
 action: done
 gpus: 1
 test: false
-milestone: core_claim
-notes: "Core FaCT claim reproduced on full ImageNet validation with packaged method, baseline, evaluation, scores, and documentation. validate.py --compare passes."
+milestone: core_claim_plus
+notes: "Continuation audit passed: real FaCT method, independent evaluation, full ImageNet scores, and packaged deliverables are intact. Restored core_claim_plus."

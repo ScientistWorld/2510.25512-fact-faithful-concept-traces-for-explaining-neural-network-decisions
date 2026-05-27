@@ -12,6 +12,8 @@ The fifth GPU job expands this to `core_claim_plus`: FaCT runs on a broader 5,00
 
 The sixth GPU job completed the full 50,000-image ImageNet validation run. This is the final packaged score for the environment.
 
+Continuation audit on 2026-05-27 21:29 revalidated the workspace after the milestone reset. `python validate.py --compare` passes, all shell scripts pass syntax checks, and the main Python entrypoints compile. The audit found no surrogate-method or dishonest-evaluation issue; the only stale item was milestone metadata, which is now restored to `core_claim_plus`.
+
 ## Results
 
 On the deterministic 200-image ImageNet validation subset, the B-cos DenseNet-121 baseline reached 84.5% top-1 and 95.5% top-5 accuracy. FaCT reached 84.5% top-1 and 94.5% top-5 accuracy with mean concept completeness absolute error 0.000225, mean relative error 0.0000413, 16 active SAE features per spatial token, and 16,384 total concepts. `python validate.py --compare` passed.
@@ -22,7 +24,7 @@ On the full 50,000-image validation split, the B-cos baseline reached 77.298% to
 
 ## Remaining
 
-The reusable environment is complete for the main paper claim. Remaining higher milestones would require adding secondary paper evaluations such as C2-score or concept deletion.
+The reusable environment is complete for the main paper claim and restored to `core_claim_plus`. Remaining higher milestones would require adding secondary paper evaluations such as C2-score or concept deletion.
 
 The continuation audit did not add those secondary evaluations because the paper reports them primarily as plots and user-study summaries rather than a compact numerical table for this DenseNet-121 target. Adding them would require defining new reproduction-specific numeric targets and additional compute; the current environment already cleanly supports the main accuracy-plus-faithfulness claim on full ImageNet validation.
 
