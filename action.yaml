@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Packaged fresh-clone downloads: ImageNet validation now fetches and prepares under data/downloads/imagenet; public artifact URLs and shared-path validation pass."
+notes: "Verified packaged core_claim_plus reproduction: validate.py --compare passes, scripts compile, and full ImageNet score artifacts are present."
