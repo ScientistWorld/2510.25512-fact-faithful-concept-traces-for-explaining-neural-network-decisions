@@ -1,0 +1,22 @@
+{
+  "experiments": {
+    "imagenet_accuracy_faithfulness_densenet121": {
+      "results": {
+        "bcos_densenet121_long": {
+          "top1_accuracy": 84.5,
+          "top5_accuracy": 95.5,
+          "num_samples": 200
+        },
+        "fact_densenet121_norm5": {
+          "top1_accuracy": 84.5,
+          "top5_accuracy": 94.5,
+          "num_samples": 200,
+          "concept_completeness_abs_error": 0.00022512137365993112,
+          "concept_completeness_rel_error": 4.129247827222571e-05,
+          "nr_concepts": 16384,
+          "topk_sparsity": 16
+        }
+      }
+    }
+  }
+}
