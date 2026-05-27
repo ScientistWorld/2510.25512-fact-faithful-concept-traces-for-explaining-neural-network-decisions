@@ -3,16 +3,16 @@
     "imagenet_accuracy_faithfulness_densenet121": {
       "results": {
         "bcos_densenet121_long": {
-          "top1_accuracy": 76.68,
-          "top5_accuracy": 92.74,
-          "num_samples": 5000
+          "top1_accuracy": 77.298,
+          "top5_accuracy": 93.242,
+          "num_samples": 50000
         },
         "fact_densenet121_norm5": {
-          "top1_accuracy": 75.28,
-          "top5_accuracy": 91.92,
-          "num_samples": 5000,
-          "concept_completeness_abs_error": 0.000214687708648853,
-          "concept_completeness_rel_error": 4.126222484046593e-05,
+          "top1_accuracy": 75.47399999999999,
+          "top5_accuracy": 92.364,
+          "num_samples": 50000,
+          "concept_completeness_abs_error": 0.0002133757370756939,
+          "concept_completeness_rel_error": 4.083256862941198e-05,
           "nr_concepts": 16384,
           "topk_sparsity": 16
         }
