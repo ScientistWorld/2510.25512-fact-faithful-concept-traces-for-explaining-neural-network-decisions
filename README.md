@@ -34,11 +34,11 @@ The packaged method runner loads the released SAE checkpoint, inserts the SAE fo
 
 # Evaluation
 
-The core experiment compares a concept-explaining classifier against the same backbone without concept insertion on an ImageNet validation subset. The evaluator reads artifacts written by the method and baseline runs, then writes `scoring/scores.json`.
+The core experiment evaluates image classification on the ImageNet validation set together with the structural quality of the generated concept-level explanations. The evaluator reads prediction and explanation artifacts produced by a candidate method and writes `scoring/scores.json`; it does not rerun or import the method implementation.
 
-Primary benefit metrics are top-1 and top-5 classification accuracy. Constraint metrics check that the explanation remains sparse and faithful: concept contribution sums should match the explained logit, the evaluated concept count and TopK sparsity should stay fixed, and reconstruction error should be tracked.
+Primary benefit metrics are top-1 and top-5 classification accuracy. Constraint metrics check that the explanation remains sparse and faithful: the reported concept contributions should add up to the explained model score, the evaluated explanation capacity and sparsity settings should stay fixed for the target, and reconstruction or representation error should be tracked when available.
 
-The paper also evaluates concept consistency with the C2-score and concept deletion curves. Those are documented as extension targets after the first core run is established.
+Secondary extension targets include concept consistency and deletion-style stress tests, which evaluate whether concepts remain semantically stable across images and whether removing high-importance concepts changes decisions as expected.
 
 ---
 
@@ -193,6 +193,30 @@ The paper also evaluates concept consistency with the C2-score and concept delet
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-05-27 21:29] - core_claim_plus
+- Audited the continued workspace after the milestone reset.
+- Verified that `method/run_fact.py` implements the paper's actual FaCT computation: B-cos DenseNet-121 with the released bias-free TopK SAE inserted at `features.norm5`, using reconstructed concept features for the forward pass and gradient-times-activation concept contributions.
+- Verified that `eval/` remains method-independent and only aggregates generated artifacts into `scoring/scores.json`.
+- Ran `python validate.py --compare`, shell syntax checks, and Python compilation checks successfully.
+- Restored `core_claim_plus`: the documented run covers both the earlier all-class 5,000-image ImageNet subset and the final full 50,000-image validation run, with accuracy close to the paper and faithful concept-completeness constraints intact.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 6m | **GPU**: 0.0h
+- **Jobs**: 7 total (4 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-27 21:48] - core_claim_plus
+- Completed final verification of the packaged research gym.
+- Confirmed `python validate.py --compare`, shell syntax checks, and Python compilation checks pass.
+- Verified download URLs and artifact-based evaluation.
+- Removed paper-method leakage from method-agnostic and high-level gym guidance files.
+- Kept milestone at `core_claim_plus`; secondary C2-score and concept-deletion results remain future extension targets.
 
 ### [2026-05-27 21:29] - core_claim_plus
 - Audited the continued workspace after the milestone reset.
