@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: core_claim
-notes: "Expand the validated FaCT reproduction to 5 images per class across all 1000 ImageNet classes; rerun baseline, FaCT, evaluation, and validate comparison."
+milestone: core_claim_plus
+notes: "Run the validated FaCT reproduction on the full 50,000-image ImageNet validation split; rerun baseline, FaCT, evaluation, and validate comparison."
