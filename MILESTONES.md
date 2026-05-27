@@ -33,5 +33,10 @@
 - B-cos baseline reached 76.68% top-1 / 92.74% top-5; FaCT reached 75.28% top-1 / 91.92% top-5 with mean absolute completeness error 0.000215.
 - The larger run remains close to the paper's full-validation reported numbers and preserves the fixed 16-of-16,384 concept constraint.
 
+### [2026-05-27 21:22] - core_claim_plus
+- Ran the main evaluation on the full 50,000-image ImageNet validation split.
+- Reproduced the paper's DenseNet-121 baseline essentially exactly: 77.298% top-1 / 93.242% top-5 versus the paper's 77.302% / 93.234%.
+- FaCT reached 75.474% top-1 / 92.364% top-5 versus the paper's 76.0% / 92.0%, with mean absolute completeness error 0.000213 and the fixed 16-of-16,384 sparse concept setting.
+
 ## Stop Justification
-- Not stopped. A GPU job is being submitted to run the main evaluation on the full 50,000-image ImageNet validation split.
+- Stopping at `core_claim_plus`: the paper's core method and full main ImageNet evaluation are reproduced and packaged. Secondary C2-score and concept-deletion studies remain documented extension targets.

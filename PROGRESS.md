@@ -8,15 +8,19 @@ The fourth GPU job completed end-to-end. The reproduction reaches `core_claim`: 
 
 The fifth GPU job expands this to `core_claim_plus`: FaCT runs on a broader 5,000-image subset spanning all 1,000 ImageNet classes, remains close to the paper's full-validation numbers, and keeps the completeness/sparsity constraints intact.
 
+The sixth GPU job completed the full 50,000-image ImageNet validation run. This is the final packaged score for the environment.
+
 ## Results
 
 On the deterministic 200-image ImageNet validation subset, the B-cos DenseNet-121 baseline reached 84.5% top-1 and 95.5% top-5 accuracy. FaCT reached 84.5% top-1 and 94.5% top-5 accuracy with mean concept completeness absolute error 0.000225, mean relative error 0.0000413, 16 active SAE features per spatial token, and 16,384 total concepts. `python validate.py --compare` passed.
 
 On the 5,000-image all-class subset, the B-cos baseline reached 76.68% top-1 and 92.74% top-5 accuracy. FaCT reached 75.28% top-1 and 91.92% top-5 accuracy with mean concept completeness absolute error 0.000215 and mean relative error 0.0000413. These are numerically plausible against the paper's 50,000-image reference of 77.302% top-1 for B-cos and 76.0% top-1 for FaCT.
 
+On the full 50,000-image validation split, the B-cos baseline reached 77.298% top-1 and 93.242% top-5 accuracy, matching the paper's 77.302% top-1 and 93.234% top-5. FaCT reached 75.474% top-1 and 92.364% top-5 accuracy, close to the paper's 76.0% top-1 and 92.0% top-5. Mean concept completeness absolute error was 0.000213 and mean relative error was 0.0000408 with the fixed 16,384 concepts and TopK sparsity 16.
+
 ## Remaining
 
-The next job expands the default end-to-end reproduction to the full 50,000-image ImageNet validation split. Remaining higher milestones after that would require adding secondary paper evaluations such as C2-score or concept deletion.
+The reusable environment is complete for the main paper claim. Remaining higher milestones would require adding secondary paper evaluations such as C2-score or concept deletion.
 
 ## Issues
 
@@ -32,4 +36,4 @@ The third GPU smoke job reached FaCT checkpoint loading, confirming the `nnsight
 
 ## Deviations from Paper
 
-The smoke/core jobs evaluated deterministic ImageNet validation subsets before scaling up. The method itself is unchanged: the B-cos model, bias-free TopK SAE, hook placement, concept count, and sparsity match the paper's released DenseNet-121 Block 4/4 configuration.
+The smoke/core jobs evaluated deterministic ImageNet validation subsets before scaling up. The final score uses the full 50,000-image ImageNet validation split. The method itself is unchanged: the B-cos model, bias-free TopK SAE, hook placement, concept count, and sparsity match the paper's released DenseNet-121 Block 4/4 configuration.
