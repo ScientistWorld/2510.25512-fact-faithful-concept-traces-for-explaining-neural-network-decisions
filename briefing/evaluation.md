@@ -1,7 +1,7 @@
 # Evaluation
 
-The core experiment compares a concept-explaining classifier against the same backbone without concept insertion on an ImageNet validation subset. The evaluator reads artifacts written by the method and baseline runs, then writes `scoring/scores.json`.
+The core experiment evaluates image classification on the ImageNet validation set together with the structural quality of the generated concept-level explanations. The evaluator reads prediction and explanation artifacts produced by a candidate method and writes `scoring/scores.json`; it does not rerun or import the method implementation.
 
-Primary benefit metrics are top-1 and top-5 classification accuracy. Constraint metrics check that the explanation remains sparse and faithful: concept contribution sums should match the explained logit, the evaluated concept count and TopK sparsity should stay fixed, and reconstruction error should be tracked.
+Primary benefit metrics are top-1 and top-5 classification accuracy. Constraint metrics check that the explanation remains sparse and faithful: the reported concept contributions should add up to the explained model score, the evaluated explanation capacity and sparsity settings should stay fixed for the target, and reconstruction or representation error should be tracked when available.
 
-The paper also evaluates concept consistency with the C2-score and concept deletion curves. Those are documented as extension targets after the first core run is established.
+Secondary extension targets include concept consistency and deletion-style stress tests, which evaluate whether concepts remain semantically stable across images and whether removing high-importance concepts changes decisions as expected.

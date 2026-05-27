@@ -5,16 +5,25 @@
         "bcos_densenet121_long": {
           "top1_accuracy": 77.298,
           "top5_accuracy": 93.242,
-          "num_samples": 50000
+          "num_samples": 50000,
+          "macro_top1_accuracy": 77.298,
+          "macro_top5_accuracy": 93.24199999999999
         },
         "fact_densenet121_norm5": {
           "top1_accuracy": 75.47399999999999,
           "top5_accuracy": 92.364,
           "num_samples": 50000,
-          "concept_completeness_abs_error": 0.0002133757370756939,
-          "concept_completeness_rel_error": 4.083256862941198e-05,
+          "concept_completeness_abs_error": 0.00021337576150894165,
+          "concept_completeness_rel_error": 4.083256798596653e-05,
+          "presence_l0_mean": 224.5636444091797,
+          "signed_contribution_l0_mean": 224.5636444091797,
+          "sae_reconstruction_l2_mean": 92.01152801513672,
           "nr_concepts": 16384,
-          "topk_sparsity": 16
+          "topk_sparsity": 16,
+          "macro_top1_accuracy": 75.47399999999999,
+          "macro_top5_accuracy": 92.364,
+          "concept_completeness_abs_error_p95": 0.000553131103515625,
+          "concept_completeness_rel_error_p95": 0.00010220886370297025
         }
       }
     }

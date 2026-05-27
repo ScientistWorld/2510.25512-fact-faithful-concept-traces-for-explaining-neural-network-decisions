@@ -2,4 +2,4 @@
 
 ## imagenet_accuracy_faithfulness_densenet121
 
-This experiment checks whether the reproduced model retains useful ImageNet classification accuracy while producing sparse concept-level outputs that exactly account for the explained logit. The baseline is the pretrained B-cos DenseNet-121 without an inserted concept layer; the reproduced method is the corresponding FaCT model evaluated on the same images.
+This experiment checks whether a candidate classifier retains useful ImageNet validation accuracy while producing sparse concept-level outputs that account for the explained model score. A reference classifier and a concept-explaining candidate are evaluated on the same images so improvements must preserve both prediction quality and explanation faithfulness.

@@ -4,6 +4,13 @@
 
 ## Progress Log
 
+### [2026-05-27 21:48] - core_claim_plus
+- Completed final verification of the packaged research gym.
+- Confirmed `python validate.py --compare`, shell syntax checks, and Python compilation checks pass.
+- Verified download URLs and artifact-based evaluation.
+- Removed paper-method leakage from method-agnostic and high-level gym guidance files.
+- Kept milestone at `core_claim_plus`; secondary C2-score and concept-deletion results remain future extension targets.
+
 ### [2026-05-27 21:29] - core_claim_plus
 - Audited the continued workspace after the milestone reset.
 - Verified that `method/run_fact.py` implements the paper's actual FaCT computation: B-cos DenseNet-121 with the released bias-free TopK SAE inserted at `features.norm5`, using reconstructed concept features for the forward pass and gradient-times-activation concept contributions.

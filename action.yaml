@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Verified packaged core_claim_plus reproduction: validate.py --compare passes, scripts compile, and full ImageNet score artifacts are present."
+notes: "Final verification passed; docs/evaluator cleaned for gym use and milestone remains core_claim_plus."
