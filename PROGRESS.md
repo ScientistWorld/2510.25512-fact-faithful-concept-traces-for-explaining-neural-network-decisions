@@ -16,6 +16,8 @@ Run the submitted GPU job, inspect `scoring/scores.json`, and only then update t
 
 ImageNet cannot be redistributed directly. On this machine, `data/downloads/imagenet` is a symlink to the provided shared ImageNet tree. `scripts/download.sh` supports fresh machines by symlinking an externally provided ImageNet tree through `IMAGENET_ROOT`.
 
+The first GPU smoke job failed before running inference because the B-cos checkpoint was cached at `data/downloads/torch/checkpoints/`, while `torch.hub` expects `$TORCH_HOME/hub/checkpoints/`. The cache path and checks have been corrected.
+
 ## Deviations from Paper
 
 The first job evaluates a deterministic ImageNet validation subset instead of the full 50,000-image validation set to keep the smoke/core run within a short test allocation. The method itself is unchanged: the B-cos model, bias-free TopK SAE, hook placement, concept count, and sparsity match the paper's released DenseNet-121 Block 4/4 configuration.

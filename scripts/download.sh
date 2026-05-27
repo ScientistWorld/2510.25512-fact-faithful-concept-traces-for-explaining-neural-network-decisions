@@ -11,7 +11,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-mkdir -p data/downloads/fact_checkpoints data/downloads/torch/checkpoints
+mkdir -p data/downloads/fact_checkpoints data/downloads/torch/hub/checkpoints
 
 if [ ! -d data/downloads/B-cos-v2 ]; then
   git clone --depth 1 https://github.com/B-cos/B-cos-v2.git data/downloads/B-cos-v2
@@ -23,7 +23,7 @@ if [ ! -e "$FACT_CKPT" ]; then
     https://github.com/m-parchami/FaCT/releases/download/v0.1/v0.1-densenet121_long-features.norm5-BiasFreeTopK-K16384-S16-LR0.001.pt
 fi
 
-BCOS_CKPT="data/downloads/torch/checkpoints/densenet_121_long-5175461597.pth"
+BCOS_CKPT="data/downloads/torch/hub/checkpoints/densenet_121_long-5175461597.pth"
 if [ ! -e "$BCOS_CKPT" ]; then
   curl -L --fail --retry 3 -o "$BCOS_CKPT" \
     https://github.com/B-cos/B-cos-v2/releases/download/v0.0.1-weights/densenet_121_long-5175461597.pth
