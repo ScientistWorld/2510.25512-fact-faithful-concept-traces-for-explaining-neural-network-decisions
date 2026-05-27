@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Retry after replacing dictionary-learning/nnsight imports with direct bias-free TopK SAE inference; run baseline, FaCT, evaluation, and validate comparison."
+notes: "Retry after teaching the FaCT SAE loader to validate/drop checkpoint metadata keys k and threshold; run baseline, FaCT, evaluation, and validate comparison."
