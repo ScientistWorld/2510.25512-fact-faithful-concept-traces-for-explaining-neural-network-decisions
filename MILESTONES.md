@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -28,5 +28,10 @@
 - Reproduced the central claim on this subset: FaCT preserved B-cos top-1 accuracy at 84.5% while producing sparse concept decompositions with mean absolute completeness error 0.000225.
 - `scripts/evaluate.sh` wrote `scoring/scores.json`, and `python validate.py --compare` passed all scoring and structure checks.
 
+### [2026-05-27 21:08] - core_claim_plus
+- Expanded the validated run to 5,000 ImageNet validation images covering all 1,000 classes.
+- B-cos baseline reached 76.68% top-1 / 92.74% top-5; FaCT reached 75.28% top-1 / 91.92% top-5 with mean absolute completeness error 0.000215.
+- The larger run remains close to the paper's full-validation reported numbers and preserves the fixed 16-of-16,384 concept constraint.
+
 ## Stop Justification
-- Not stopped. A GPU job is being submitted to expand the validated core run to a broader ImageNet subset.
+- Not stopped. A GPU job is being submitted to run the main evaluation on the full 50,000-image ImageNet validation split.
