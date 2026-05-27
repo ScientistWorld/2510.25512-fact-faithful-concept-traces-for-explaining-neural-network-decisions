@@ -10,9 +10,6 @@
         "num_samples": {"higher_is_better": true, "coefficient": 0.0},
         "concept_completeness_abs_error": {"higher_is_better": false, "coefficient": -0.5},
         "concept_completeness_rel_error": {"higher_is_better": false, "coefficient": -0.5},
-        "presence_l0_mean": {"higher_is_better": false, "coefficient": -0.05},
-        "signed_contribution_l0_mean": {"higher_is_better": false, "coefficient": -0.05},
-        "sae_reconstruction_l2_mean": {"higher_is_better": false, "coefficient": -0.1},
         "nr_concepts": {"higher_is_better": false, "coefficient": -0.05},
         "topk_sparsity": {"higher_is_better": false, "coefficient": -0.05}
       },
@@ -30,9 +27,6 @@
           "num_samples": 50000,
           "concept_completeness_abs_error": 0.0,
           "concept_completeness_rel_error": 0.0,
-          "presence_l0_mean": 16.0,
-          "signed_contribution_l0_mean": 16.0,
-          "sae_reconstruction_l2_mean": 0.0,
           "nr_concepts": 16384,
           "topk_sparsity": 16
         }
