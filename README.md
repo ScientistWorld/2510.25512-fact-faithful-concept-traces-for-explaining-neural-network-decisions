@@ -118,12 +118,29 @@ The paper also evaluates concept consistency with the C2-score and concept delet
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 4m | **GPU**: 0.0h
+- **Jobs**: 6 total (3 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-27 21:29] - core_claim_plus
+- Audited the continued workspace after the milestone reset.
+- Verified that `method/run_fact.py` implements the paper's actual FaCT computation: B-cos DenseNet-121 with the released bias-free TopK SAE inserted at `features.norm5`, using reconstructed concept features for the forward pass and gradient-times-activation concept contributions.
+- Verified that `eval/` remains method-independent and only aggregates generated artifacts into `scoring/scores.json`.
+- Ran `python validate.py --compare`, shell syntax checks, and Python compilation checks successfully.
+- Restored `core_claim_plus`: the documented run covers both the earlier all-class 5,000-image ImageNet subset and the final full 50,000-image validation run, with accuracy close to the paper and faithful concept-completeness constraints intact.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
