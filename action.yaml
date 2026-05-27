@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "GPU smoke/core run: execute B-cos baseline, run official FaCT DenseNet-121 with released bias-free TopK SAE on an ImageNet subset, evaluate scores, and validate comparison."
+notes: "Retry GPU smoke/core run after fixing Torch Hub offline cache path for the B-cos checkpoint; run baseline, FaCT, evaluation, and validate comparison."
