@@ -25,4 +25,4 @@
 - Confirmed that the implementation is the actual FaCT B-cos + bias-free TopK-SAE computation, `scripts/evaluate.sh` is method-independent, and `python validate.py --compare` passes.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. The reusable environment covers the main FaCT accuracy-plus-faithfulness claim; higher milestones would require additional secondary evaluations such as C2-score and concept deletion curves.
+- Completed at milestone `core_claim_plus`.
