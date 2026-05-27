@@ -5,4 +5,4 @@ action: done
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Completed full ImageNet DenseNet-121 FaCT core reproduction. validate.py --compare passes; scores.json contains real baseline and FaCT metrics plus faithfulness constraints."
+notes: "Continuation audit restored core_claim_plus. Implementation is the real FaCT B-cos + bias-free TopK-SAE path, evaluator is independent, and validate.py --compare passes on full ImageNet scores."

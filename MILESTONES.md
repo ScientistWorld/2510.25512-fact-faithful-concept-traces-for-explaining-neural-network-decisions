@@ -20,5 +20,9 @@
 - Completed the full 50,000-image ImageNet validation run for the DenseNet-121 Block 4/4 target.
 - Reproduced B-cos top-1/top-5 accuracy and FaCT accuracy within the paper's reported range while preserving the SAE sparsity and completeness constraints.
 
+### [2026-05-27 23:00] - core_claim_plus
+- Continuation audit reviewed `method/`, `eval/`, scripts, scoring files, and documentation.
+- Confirmed that the implementation is the actual FaCT B-cos + bias-free TopK-SAE computation, `scripts/evaluate.sh` is method-independent, and `python validate.py --compare` passes.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`. The reusable environment covers the main FaCT accuracy-plus-faithfulness claim; higher milestones would require additional secondary evaluations such as C2-score and concept deletion curves.

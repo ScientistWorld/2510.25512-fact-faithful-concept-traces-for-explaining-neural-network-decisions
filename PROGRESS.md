@@ -4,6 +4,8 @@
 
 The workspace now contains a faithful FaCT execution path using the official code release. `scripts/method.sh` runs B-cos DenseNet-121 with the released bias-free TopK SAE inserted at `features.norm5`; `scripts/baseline.sh` runs the matching pretrained B-cos baseline; `scripts/evaluate.sh` aggregates output artifacts into `scoring/scores.json`.
 
+Continuation audit on 2026-05-27 found the implementation and evaluation intact. The method code performs the paper's actual computation rather than a surrogate: it loads the released B-cos DenseNet-121, inserts a bias-free TopK SAE at `features.norm5`, forwards reconstructed SAE features through the remaining classifier, and records gradient-times-activation concept contributions whose sums match the explained logit. The evaluator only reads generated artifacts from `checkpoints/` and does not import or rerun `method/`.
+
 The fourth GPU job completed end-to-end. The reproduction reaches `core_claim`: the actual FaCT computation runs, preserves B-cos accuracy on the evaluated subset, and reports the faithfulness constraints needed to distinguish real concept decomposition from an unconstrained accuracy-only method.
 
 The fifth GPU job expands this to `core_claim_plus`: FaCT runs on a broader 5,000-image subset spanning all 1,000 ImageNet classes, remains close to the paper's full-validation numbers, and keeps the completeness/sparsity constraints intact.
@@ -21,6 +23,8 @@ On the full 50,000-image validation split, the B-cos baseline reached 77.298% to
 ## Remaining
 
 The reusable environment is complete for the main paper claim. Remaining higher milestones would require adding secondary paper evaluations such as C2-score or concept deletion.
+
+The continuation audit did not add those secondary evaluations because the paper reports them primarily as plots and user-study summaries rather than a compact numerical table for this DenseNet-121 target. Adding them would require defining new reproduction-specific numeric targets and additional compute; the current environment already cleanly supports the main accuracy-plus-faithfulness claim on full ImageNet validation.
 
 ## Issues
 
