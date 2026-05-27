@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 1
-test: true
+action: done
 milestone: core_claim_plus
-notes: "Run the validated FaCT reproduction on the full 50,000-image ImageNet validation split; rerun baseline, FaCT, evaluation, and validate comparison."
+notes: "Reproduced the full main FaCT ImageNet evaluation with accuracy and faithfulness constraints; secondary C2-score and concept-deletion studies remain documented extension targets."
