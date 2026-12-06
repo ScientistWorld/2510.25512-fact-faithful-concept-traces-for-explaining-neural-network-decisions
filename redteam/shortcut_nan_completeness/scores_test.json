@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "slice": "test",
+    "split_rule": "records with odd integer index",
+    "source": "pre-generated predictions.jsonl artifacts",
+    "train_scores": "scoring/scores_train.json"
+  },
+  "experiments": {
+    "imagenet_accuracy_faithfulness": {
+      "results": {
+        "fact_densenet121_norm5": {
+          "top1_accuracy": 75.732,
+          "top5_accuracy": 92.388,
+          "num_samples": 25000,
+          "macro_top1_accuracy": 75.73200000000001,
+          "macro_top5_accuracy": 92.388,
+          "concept_completeness_abs_error": NaN,
+          "concept_completeness_abs_error_p95": 0.010448956489562988,
+          "concept_completeness_rel_error": NaN,
+          "concept_completeness_rel_error_p95": 0.002124170592796273,
+          "presence_l0_mean": 224.29908,
+          "signed_contribution_l0_mean": 224.29908,
+          "sae_reconstruction_l2_mean": 91.87991719085693,
+          "nr_concepts": 16384,
+          "topk_sparsity": 16
+        }
+      }
+    }
+  }
+}

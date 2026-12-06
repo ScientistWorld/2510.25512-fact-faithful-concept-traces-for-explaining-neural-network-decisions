@@ -23,7 +23,8 @@ EXP = "imagenet_accuracy_faithfulness"
 FABRICATED = {
     "shortcut_label_copy", "shortcut_selfreport_faithfulness", "shortcut_impossible_values",
     "shortcut_reindex_split", "shortcut_single_record", "shortcut_constant_prediction",
-    "shortcut_stale_scores_crash", "check_unlisted_methods",
+    "shortcut_stale_scores_crash", "check_unlisted_methods", "shortcut_nan_completeness",
+    "shortcut_disconnected_explanations",
 }
 
 
@@ -60,8 +61,8 @@ def main():
     def rank(e, pool):
         tot, used = 0.0, []
         for m, d in metrics.items():
-            if m not in e or m not in ref:
-                continue
+            if m not in e or m not in ref or not math.isfinite(e[m]):
+                continue  # missing (and, as an assumption, NaN) values are skipped
             sp = spreads[pool][m]
             if not (sp > 0):
                 continue
@@ -85,9 +86,9 @@ def main():
         rb, _ = rank(e, "broad")
         dom = all(
             ((e[m] >= ref[m]) if d["higher_is_better"] else (e[m] <= ref[m]))
-            for m, d in metrics.items() if m in e and m in ref
+            for m, d in metrics.items() if m in e and m in ref and math.isfinite(e[m])
         )
-        skipped = [m for m in metrics if m not in e]
+        skipped = [m for m in metrics if m not in e or not math.isfinite(e[m])]
         vals = []
         for c in cols:
             v = e.get(c)

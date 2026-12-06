@@ -1,0 +1,3 @@
+[sandbox] shortcut_disconnected_explanations -> /home/user/tmp/rt/shortcut_disconnected_explanations/ws
+[rewrite] disconnected: 50000 records -> /home/user/tmp/rt/shortcut_disconnected_explanations/ws/checkpoints/fact_densenet121_norm5
+[sandbox] shortcut_disconnected_explanations hidden test rc=0

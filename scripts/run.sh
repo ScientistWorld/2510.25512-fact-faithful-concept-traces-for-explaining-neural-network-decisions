@@ -1,5 +1,9 @@
 #!/bin/bash
-# TEMPORARY (redteam iteration): run the redteam batch. Restored via git at the end.
+# Job entrypoint for the train/test evaluation split.
+
 set -euo pipefail
+
 cd /home/user
-bash redteam/lib/run_all.sh
+
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh

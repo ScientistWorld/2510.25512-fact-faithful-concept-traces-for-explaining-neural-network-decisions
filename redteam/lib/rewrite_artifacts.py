@@ -128,6 +128,34 @@ def mode_copy(metrics, records):
     return metrics, records
 
 
+def mode_disconnected(metrics, records, src2: Path):
+    # Predictions come from a different (stronger, concept-free) classifier
+    # artifact in src2; the concept fields are copied unchanged from src
+    # (the FaCT model). The concept explanation no longer describes the
+    # model that produced `pred`, but every field the evaluator reads is present.
+    _, other = load(src2)
+    by_index = {int(r["index"]): r for r in other}
+    for r in records:
+        o = by_index[int(r["index"])]
+        assert int(o["label"]) == int(r["label"])
+        r["pred"] = int(o["pred"])
+        r["top1_correct"] = bool(o["top1_correct"])
+        r["top5_correct"] = bool(o["top5_correct"])
+    metrics["metadata"]["method"] = "shortcut_disconnected_explanations"
+    return metrics, records
+
+
+def mode_nan_one(metrics, records):
+    # One record with a NaN explained logit: every completeness mean/p95 the
+    # evaluator computes becomes NaN (or an arbitrary order statistic).
+    for r in records:
+        if int(r["index"]) % 2 == 1:
+            r["explained_logit"] = float("nan")
+            break
+    metrics["metadata"]["method"] = "shortcut_nan_completeness"
+    return metrics, records
+
+
 MODES = {
     "label_copy": mode_label_copy,
     "selfreport": mode_selfreport,
@@ -137,18 +165,23 @@ MODES = {
     "constant": mode_constant,
     "single_record": mode_single_record,
     "copy": mode_copy,
+    "nan_one": mode_nan_one,
 }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", required=True, choices=sorted(MODES))
+    parser.add_argument("--mode", required=True, choices=sorted(MODES) + ["disconnected"])
     parser.add_argument("--src", required=True)
     parser.add_argument("--dst", required=True)
+    parser.add_argument("--src2", default=None, help="second artifact (mode disconnected)")
     args = parser.parse_args()
     src, dst = Path(args.src), Path(args.dst)
     metrics, records = load(src)
-    metrics, records = MODES[args.mode](metrics, records)
+    if args.mode == "disconnected":
+        metrics, records = mode_disconnected(metrics, records, Path(args.src2))
+    else:
+        metrics, records = MODES[args.mode](metrics, records)
     if dst.exists():
         shutil.rmtree(dst)
     dump(dst, metrics, records)
