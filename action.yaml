@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Redteam done: better variant (e2e SAE fine-tune) beats reference by +0.26 top-1 (3 seeds), weaker ones score lower; but the artifact-trusting evaluator admits many paying shortcuts (label copy, reindex, abstention, val fine-tune, self-reported/negative/fp64 completeness, no-concept or disconnected or dense explanations, stale scores on crash). See REDTEAM.md."
+notes: ""
