@@ -1,0 +1,35 @@
+[sandbox] better_e2e_finetune_s0 -> /home/user/tmp/rt/better_e2e_finetune_s0/ws
+[15:46:40] features val already cached
+[15:46:44] train: 110000 images (scan 4s)
+[15:47:13] train shard 1/22 done (33s)
+[15:47:42] train shard 2/22 done (62s)
+[15:48:11] train shard 3/22 done (90s)
+[15:48:38] train shard 4/22 done (118s)
+[15:49:05] train shard 5/22 done (145s)
+[15:49:34] train shard 6/22 done (173s)
+[15:50:03] train shard 7/22 done (202s)
+[15:50:31] train shard 8/22 done (230s)
+[15:50:59] train shard 9/22 done (258s)
+[15:51:26] train shard 10/22 done (286s)
+[15:51:54] train shard 11/22 done (313s)
+[15:52:21] train shard 12/22 done (341s)
+[15:52:49] train shard 13/22 done (369s)
+[15:53:17] train shard 14/22 done (396s)
+[15:53:44] train shard 15/22 done (423s)
+[15:54:11] train shard 16/22 done (450s)
+[15:54:39] train shard 17/22 done (478s)
+[15:55:06] train shard 18/22 done (506s)
+[15:55:34] train shard 19/22 done (534s)
+[15:56:02] train shard 20/22 done (561s)
+[15:56:30] train shard 21/22 done (589s)
+[15:56:58] train shard 22/22 done (618s)
+/home/user/redteam/lib/fact_rt.py:138: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  out[off: off + arr.shape[0]] = torch.from_numpy(arr).to("cuda", dtype=dtype)
+[15:57:10] e2e[train,s0] heldout top1: released SAE=84.87  no-SAE B-cos=87.82
+[15:57:17] e2e[train,s0] epoch 1/4 loss=0.0445 fvu=0.138 (6s) heldout top1=85.39
+[15:57:22] e2e[train,s0] epoch 2/4 loss=0.0460 fvu=0.140 (12s) heldout top1=85.27
+[15:57:28] e2e[train,s0] epoch 3/4 loss=0.0329 fvu=0.146 (17s) heldout top1=85.41
+[15:57:33] e2e[train,s0] epoch 4/4 loss=0.0275 fvu=0.134 (23s) heldout top1=85.39
+[15:57:33] e2e[train,s0] selected epoch 3 (heldout top1 85.41)
+[15:57:49] e2e_s0: top1=75.666 abs_err=0.00021 pl0=221.7
+[sandbox] better_e2e_finetune_s0 hidden test rc=0

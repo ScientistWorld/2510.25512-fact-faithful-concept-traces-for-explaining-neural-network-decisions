@@ -15,7 +15,7 @@
           "macro_top5_accuracy": 100.0,
           "concept_completeness_abs_error": 0.00021334694385528565,
           "concept_completeness_abs_error_p95": 0.0005557656288146971,
-          "concept_completeness_rel_error": 4.086967104887989e-05,
+          "concept_completeness_rel_error": 4.086967104888003e-05,
           "concept_completeness_rel_error_p95": 0.00010235626634097303,
           "presence_l0_mean": 224.82912,
           "signed_contribution_l0_mean": 224.82912,

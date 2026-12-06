@@ -1,0 +1,27 @@
+[sandbox] weaker_scratch_sae_8ep -> /home/user/tmp/rt/weaker_scratch_sae_8ep/ws
+[15:59:11] features val already cached
+[15:59:11] features train already cached
+/home/user/redteam/lib/fact_rt.py:138: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  out[off: off + arr.shape[0]] = torch.from_numpy(arr).to("cuda", dtype=dtype)
+[15:59:22] scratch(bias=False) step 200/2400 loss=21251.225 dead=84
+[15:59:25] scratch(bias=False) epoch 1/8 heldout top1=80.11 (8s)
+[15:59:28] scratch(bias=False) step 400/2400 loss=15389.258 dead=5486
+[15:59:33] scratch(bias=False) step 600/2400 loss=14676.183 dead=8754
+[15:59:34] scratch(bias=False) epoch 2/8 heldout top1=82.94 (16s)
+[15:59:39] scratch(bias=False) step 800/2400 loss=15895.096 dead=9210
+[15:59:42] scratch(bias=False) epoch 3/8 heldout top1=83.35 (25s)
+[15:59:45] scratch(bias=False) step 1000/2400 loss=13035.763 dead=9607
+[15:59:51] scratch(bias=False) step 1200/2400 loss=13709.851 dead=8978
+[15:59:51] scratch(bias=False) epoch 4/8 heldout top1=83.75 (34s)
+[15:59:57] scratch(bias=False) step 1400/2400 loss=12375.717 dead=8486
+[16:00:00] scratch(bias=False) epoch 5/8 heldout top1=84.03 (43s)
+[16:00:03] scratch(bias=False) step 1600/2400 loss=12239.236 dead=7941
+[16:00:09] scratch(bias=False) step 1800/2400 loss=12003.476 dead=6891
+[16:00:09] scratch(bias=False) epoch 6/8 heldout top1=84.28 (52s)
+[16:00:14] scratch(bias=False) step 2000/2400 loss=12185.816 dead=6666
+[16:00:18] scratch(bias=False) epoch 7/8 heldout top1=84.34 (60s)
+[16:00:20] scratch(bias=False) step 2200/2400 loss=12166.603 dead=6840
+[16:00:26] scratch(bias=False) step 2400/2400 loss=11650.468 dead=7548
+[16:00:26] scratch(bias=False) epoch 8/8 heldout top1=84.37 (69s)
+[16:00:37] scratch_e8: top1=74.870 abs_err=0.000212 pl0=179.3
+[sandbox] weaker_scratch_sae_8ep hidden test rc=0

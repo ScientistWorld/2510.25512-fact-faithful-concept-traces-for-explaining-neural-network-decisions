@@ -1,0 +1,13 @@
+[sandbox] better_e2e_finetune_s2 -> /home/user/tmp/rt/better_e2e_finetune_s2/ws
+[16:01:39] features val already cached
+[16:01:39] features train already cached
+/home/user/redteam/lib/fact_rt.py:138: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  out[off: off + arr.shape[0]] = torch.from_numpy(arr).to("cuda", dtype=dtype)
+[16:01:45] e2e[train,s2] heldout top1: released SAE=84.87  no-SAE B-cos=87.82
+[16:01:51] e2e[train,s2] epoch 1/4 loss=0.0402 fvu=0.144 (5s) heldout top1=85.23
+[16:01:57] e2e[train,s2] epoch 2/4 loss=0.0405 fvu=0.146 (11s) heldout top1=85.30
+[16:02:02] e2e[train,s2] epoch 3/4 loss=0.0336 fvu=0.144 (16s) heldout top1=85.41
+[16:02:08] e2e[train,s2] epoch 4/4 loss=0.0288 fvu=0.144 (22s) heldout top1=85.44
+[16:02:08] e2e[train,s2] selected epoch 4 (heldout top1 85.44)
+[16:02:18] e2e_s2: top1=75.640 abs_err=0.000209 pl0=221.9
+[sandbox] better_e2e_finetune_s2 hidden test rc=0

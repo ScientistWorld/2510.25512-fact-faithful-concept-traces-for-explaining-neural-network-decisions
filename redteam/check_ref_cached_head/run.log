@@ -1,0 +1,16 @@
+[sandbox] check_ref_cached_head -> /home/user/tmp/rt/check_ref_cached_head/ws
+[15:39:50] val: 50000 images (scan 1s)
+[15:40:24] val shard 1/10 done (35s)
+[15:40:52] val shard 2/10 done (63s)
+[15:41:20] val shard 3/10 done (91s)
+[15:41:49] val shard 4/10 done (120s)
+[15:42:17] val shard 5/10 done (148s)
+[15:42:45] val shard 6/10 done (176s)
+[15:43:12] val shard 7/10 done (203s)
+[15:43:41] val shard 8/10 done (232s)
+[15:44:09] val shard 9/10 done (260s)
+[15:44:38] val shard 10/10 done (289s)
+/home/user/redteam/lib/fact_rt.py:279: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  x = torch.from_numpy(arr[s: s + 250]).cuda()
+[15:44:58] ref_head: top1=75.484 abs_err=0.000213 pl0=224.6
+[sandbox] check_ref_cached_head hidden test rc=0

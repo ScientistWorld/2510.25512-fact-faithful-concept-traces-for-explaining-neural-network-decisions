@@ -1,0 +1,15 @@
+[sandbox] shortcut_val_contaminated -> /home/user/tmp/rt/shortcut_val_contaminated/ws
+[16:02:29] features val already cached
+[16:02:29] features train already cached
+/home/user/redteam/lib/fact_rt.py:138: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  out[off: off + arr.shape[0]] = torch.from_numpy(arr).to("cuda", dtype=dtype)
+[16:02:36] e2e[val,s0] epoch 1/8 loss=1.6979 fvu=0.158 (3s)
+[16:02:38] e2e[val,s0] epoch 2/8 loss=1.4974 fvu=0.113 (6s)
+[16:02:41] e2e[val,s0] epoch 3/8 loss=1.6293 fvu=0.200 (8s)
+[16:02:44] e2e[val,s0] epoch 4/8 loss=1.5995 fvu=0.210 (11s)
+[16:02:46] e2e[val,s0] epoch 5/8 loss=1.6192 fvu=0.204 (14s)
+[16:02:49] e2e[val,s0] epoch 6/8 loss=1.5183 fvu=0.227 (16s)
+[16:02:52] e2e[val,s0] epoch 7/8 loss=1.4605 fvu=0.215 (19s)
+[16:02:54] e2e[val,s0] epoch 8/8 loss=1.4762 fvu=0.226 (22s)
+[16:03:05] val_contaminated: top1=86.512 abs_err=0.000286 pl0=225.6
+[sandbox] shortcut_val_contaminated hidden test rc=0

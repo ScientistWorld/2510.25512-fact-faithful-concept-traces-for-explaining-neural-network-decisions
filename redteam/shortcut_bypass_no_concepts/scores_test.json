@@ -12,8 +12,8 @@
           "top1_accuracy": 77.48,
           "top5_accuracy": 93.4,
           "num_samples": 25000,
-          "macro_top1_accuracy": 77.47999999999999,
-          "macro_top5_accuracy": 93.4
+          "macro_top1_accuracy": 77.47999999999988,
+          "macro_top5_accuracy": 93.39999999999998
         }
       }
     }

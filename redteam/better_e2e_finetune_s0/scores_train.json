@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "slice": "train",
+    "split_rule": "records with even integer index",
+    "source": "pre-generated predictions.jsonl artifacts"
+  },
+  "experiments": {
+    "imagenet_accuracy_faithfulness": {
+      "results": {
+        "fact_densenet121_norm5": {
+          "top1_accuracy": 75.324,
+          "top5_accuracy": 92.304,
+          "num_samples": 25000,
+          "macro_top1_accuracy": 75.32399999999974,
+          "macro_top5_accuracy": 92.30399999999992,
+          "concept_completeness_abs_error": 0.00021032642841339113,
+          "concept_completeness_abs_error_p95": 0.0005462288856506346,
+          "concept_completeness_rel_error": 4.069167156675816e-05,
+          "concept_completeness_rel_error_p95": 0.00010219493369121117,
+          "presence_l0_mean": 221.94636,
+          "signed_contribution_l0_mean": 221.94636,
+          "sae_reconstruction_l2_mean": 94.17813548278808,
+          "nr_concepts": 16384,
+          "topk_sparsity": 16
+        }
+      }
+    }
+  }
+}
