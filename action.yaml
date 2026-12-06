@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Redteam batch: artifact shortcuts, cached-feature FaCT variants (better e2e fine-tune x3 seeds, weaker scratch/topk8/bias, topk32, fp64, dense channels, val-contaminated) and 3 reference reruns via scripts/method.sh; each followed by the hidden test in a sandbox."

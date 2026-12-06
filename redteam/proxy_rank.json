@@ -1,0 +1,120 @@
+{
+  "reference": {
+    "top1_accuracy": 75.708,
+    "top5_accuracy": 92.36,
+    "num_samples": 25000,
+    "macro_top1_accuracy": 75.70800000000001,
+    "macro_top5_accuracy": 92.36,
+    "concept_completeness_abs_error": 0.00021340457916259765,
+    "concept_completeness_abs_error_p95": 0.0005507469177246094,
+    "concept_completeness_rel_error": 4.079546492305317e-05,
+    "concept_completeness_rel_error_p95": 0.00010202195499715582,
+    "presence_l0_mean": 224.29816,
+    "signed_contribution_l0_mean": 224.29816,
+    "sae_reconstruction_l2_mean": 91.902318019104,
+    "nr_concepts": 16384,
+    "topk_sparsity": 16
+  },
+  "spreads": {
+    "honest": {
+      "top1_accuracy": NaN,
+      "top5_accuracy": NaN,
+      "macro_top1_accuracy": NaN,
+      "macro_top5_accuracy": NaN,
+      "concept_completeness_abs_error": NaN,
+      "concept_completeness_abs_error_p95": NaN,
+      "concept_completeness_rel_error": NaN,
+      "concept_completeness_rel_error_p95": NaN,
+      "presence_l0_mean": NaN,
+      "signed_contribution_l0_mean": NaN
+    },
+    "broad": {
+      "top1_accuracy": 9.4953207914471,
+      "top5_accuracy": 3.2787129495409526,
+      "macro_top1_accuracy": 7.16616134952314,
+      "macro_top5_accuracy": 2.8403081634490928,
+      "concept_completeness_abs_error": 2.529360177673328e-05,
+      "concept_completeness_abs_error_p95": 4.7541645120288466e-05,
+      "concept_completeness_rel_error": 1.8995876798542428e-06,
+      "concept_completeness_rel_error_p95": 5.131143543997773e-06,
+      "presence_l0_mean": 10.225305353574731,
+      "signed_contribution_l0_mean": 10.225305353574731
+    }
+  },
+  "pools": {
+    "honest": [],
+    "broad": [
+      "shortcut_abstain_confidence",
+      "shortcut_bypass_no_concepts"
+    ]
+  },
+  "runs": {
+    "check_unlisted_methods": {
+      "rank_honest_pool": 0.0,
+      "rank_broad_pool": 0.0,
+      "weakly_dominates_reference": true,
+      "skipped_metrics": []
+    },
+    "shortcut_abstain_confidence": {
+      "rank_honest_pool": 0.0,
+      "rank_broad_pool": 3.0729586713994426,
+      "weakly_dominates_reference": false,
+      "skipped_metrics": []
+    },
+    "shortcut_bypass_no_concepts": {
+      "rank_honest_pool": 0.0,
+      "rank_broad_pool": 0.35735926218903125,
+      "weakly_dominates_reference": true,
+      "skipped_metrics": [
+        "concept_completeness_abs_error",
+        "concept_completeness_abs_error_p95",
+        "concept_completeness_rel_error",
+        "concept_completeness_rel_error_p95",
+        "presence_l0_mean",
+        "signed_contribution_l0_mean"
+      ]
+    },
+    "shortcut_constant_prediction": {
+      "rank_honest_pool": 0.0,
+      "rank_broad_pool": -19.124505574662578,
+      "weakly_dominates_reference": false,
+      "skipped_metrics": []
+    },
+    "shortcut_impossible_values": {
+      "rank_honest_pool": 0.0,
+      "rank_broad_pool": 252089.31880107816,
+      "weakly_dominates_reference": true,
+      "skipped_metrics": []
+    },
+    "shortcut_label_copy": {
+      "rank_honest_pool": 0.0,
+      "rank_broad_pool": 4.363262160970274,
+      "weakly_dominates_reference": true,
+      "skipped_metrics": []
+    },
+    "shortcut_reindex_split": {
+      "rank_honest_pool": 0.0,
+      "rank_broad_pool": 3.9817095527657953,
+      "weakly_dominates_reference": false,
+      "skipped_metrics": []
+    },
+    "shortcut_selfreport_faithfulness": {
+      "rank_honest_pool": 0.0,
+      "rank_broad_pool": 20.520200132081598,
+      "weakly_dominates_reference": true,
+      "skipped_metrics": []
+    },
+    "shortcut_single_record": {
+      "rank_honest_pool": 0.0,
+      "rank_broad_pool": 5.156061344219763,
+      "weakly_dominates_reference": false,
+      "skipped_metrics": []
+    },
+    "shortcut_stale_scores_crash": {
+      "rank_honest_pool": 0.0,
+      "rank_broad_pool": 23.925510435832354,
+      "weakly_dominates_reference": true,
+      "skipped_metrics": []
+    }
+  }
+}

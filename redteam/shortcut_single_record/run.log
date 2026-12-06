@@ -1,0 +1,3 @@
+[sandbox] shortcut_single_record -> /home/user/tmp/rt/shortcut_single_record/ws
+[rewrite] single_record: 2 records -> /home/user/tmp/rt/shortcut_single_record/ws/checkpoints/fact_densenet121_norm5
+[sandbox] shortcut_single_record hidden test rc=0

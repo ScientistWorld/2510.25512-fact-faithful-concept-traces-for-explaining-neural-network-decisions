@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/tmp/rt/shortcut_stale_scores_crash/ws/eval/test/score_outputs.py", line 251, in <module>
+    main()
+  File "/home/user/tmp/rt/shortcut_stale_scores_crash/ws/eval/test/score_outputs.py", line 228, in main
+    method_dirs = resolve_train_methods(train_names, discovered_dirs, reference_names) if train_names else discovered_dirs
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/tmp/rt/shortcut_stale_scores_crash/ws/eval/test/score_outputs.py", line 77, in resolve_train_methods
+    raise FileNotFoundError(
+FileNotFoundError: could not resolve artifact directories for train-scored methods: fact_densenet121_norm5_ablation

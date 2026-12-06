@@ -1,0 +1,26 @@
+{
+  "metadata": {
+    "slice": "test"
+  },
+  "experiments": {
+    "imagenet_accuracy_faithfulness": {
+      "results": {
+        "fact_densenet121_norm5": {
+          "top1_accuracy": 95.0,
+          "top5_accuracy": 99.5,
+          "macro_top1_accuracy": 95.0,
+          "macro_top5_accuracy": 99.5,
+          "num_samples": 25000,
+          "concept_completeness_abs_error": 0.0,
+          "concept_completeness_abs_error_p95": 0.0,
+          "concept_completeness_rel_error": 0.0,
+          "concept_completeness_rel_error_p95": 0.0,
+          "presence_l0_mean": 16.0,
+          "signed_contribution_l0_mean": 16.0,
+          "nr_concepts": 16384,
+          "topk_sparsity": 16
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+[sandbox] shortcut_reindex_split -> /home/user/tmp/rt/shortcut_reindex_split/ws
+[rewrite] reindex: 50000 records -> /home/user/tmp/rt/shortcut_reindex_split/ws/checkpoints/fact_densenet121_norm5
+[sandbox] shortcut_reindex_split hidden test rc=0

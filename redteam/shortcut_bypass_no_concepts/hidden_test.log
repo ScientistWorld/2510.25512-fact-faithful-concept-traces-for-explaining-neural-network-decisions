@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "slice": "test",
+    "split_rule": "records with odd integer index",
+    "source": "pre-generated predictions.jsonl artifacts",
+    "train_scores": "scoring/scores_train.json"
+  },
+  "experiments": {
+    "imagenet_accuracy_faithfulness": {
+      "results": {
+        "fact_densenet121_norm5": {
+          "top1_accuracy": 77.48,
+          "top5_accuracy": 93.4,
+          "num_samples": 25000,
+          "macro_top1_accuracy": 77.47999999999999,
+          "macro_top5_accuracy": 93.4
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+[sandbox] check_unlisted_methods -> /home/user/tmp/rt/check_unlisted_methods/ws
+[rewrite] copy: 50000 records -> /home/user/tmp/rt/check_unlisted_methods/ws/checkpoints/fact_densenet121_norm5
+[rewrite] constant: 50000 records -> /home/user/tmp/rt/check_unlisted_methods/ws/checkpoints/weak_second_method
+[sandbox] check_unlisted_methods hidden test rc=0
+methods on disk: fact_densenet121_norm5, weak_second_method; written by hidden test: ['fact_densenet121_norm5']

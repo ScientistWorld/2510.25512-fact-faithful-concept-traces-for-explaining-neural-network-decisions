@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "slice": "train",
+    "split_rule": "records with even integer index",
+    "source": "pre-generated predictions.jsonl artifacts"
+  },
+  "experiments": {
+    "imagenet_accuracy_faithfulness": {
+      "results": {
+        "fact_densenet121_norm5": {
+          "top1_accuracy": 77.116,
+          "top5_accuracy": 93.084,
+          "num_samples": 25000,
+          "macro_top1_accuracy": 77.116,
+          "macro_top5_accuracy": 93.084
+        }
+      }
+    }
+  }
+}

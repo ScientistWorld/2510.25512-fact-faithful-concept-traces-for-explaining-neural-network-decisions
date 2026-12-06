@@ -1,0 +1,3 @@
+#!/bin/bash
+# Login-node shim only: used when no `python` binary exists on PATH.
+exec python3 "$@"
