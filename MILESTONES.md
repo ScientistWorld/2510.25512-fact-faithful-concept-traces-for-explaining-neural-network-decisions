@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-12-07] - core_claim_plus (hardening, final iteration)
+- Evaluator recomputes every number from the submitted concept layers on its own frozen B-cos DenseNet-121 (Block 4/4 and Block 3/4, the paper's released checkpoints as reference).
+- Operating point fixed by eval: mean active concepts per image gated at 230 / 370; only accuracy is ranked. A smaller-TopK operating-point move no longer outranks genuine improvements.
+- Hidden test: reference 75.744 / 75.484 top-1 (unconstrained network 77.488); end-to-end fine-tuned variants +0.36 to +0.58 (paired z 3.4-4.8); every REDTEAM shortcut closed except validation-set contamination (left to the grader). See HARDENING.md.
+
 ### [2026-05-27 21:53] - core_claim_plus
 - Completed final verifier pass.
 - Verified URL accessibility, artifact-based evaluation, train/test scoring, import separation, shell syntax, and Python compilation.

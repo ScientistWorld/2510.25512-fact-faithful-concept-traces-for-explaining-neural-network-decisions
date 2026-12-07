@@ -43,3 +43,11 @@ The third GPU smoke job reached FaCT checkpoint loading, confirming the `nnsight
 ## Deviations from Paper
 
 The smoke/core jobs evaluated deterministic ImageNet validation subsets before scaling up. The final score uses the full 50,000-image ImageNet validation split. The method itself is unchanged: the B-cos model, bias-free TopK SAE, hook placement, concept count, and sparsity match the paper's released DenseNet-121 Block 4/4 configuration.
+
+## Hardening (final iteration, 2026-12-07)
+
+The gym now takes a concept layer per depth (`checkpoints/<method>/concepts_block{4,3}.pt`) and the evaluator
+rebuilds predictions, contributions and explanation sizes on its own frozen B-cos DenseNet-121. The
+explanation size is a gated operating point (230 / 370 concepts per image); top-1 and top-5 are ranked.
+Reference (paper's released layers): 75.744 / 75.484 top-1 on the hidden test; channel baseline 72.664 / 70.972.
+Details, shortcut scores and what is left open: `HARDENING.md`.

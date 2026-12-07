@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Final hardening check: reference end to end (scripts/reproduce.sh) with the explanation-size gate, then every saved variant + shortcut through the hidden test in a sandbox (no retraining), lone reference rerun, analysis"
+notes: "Hardened: evaluator recomputes everything from submitted concept layers; operating point (concepts/image 230/370) gated, accuracy ranked; better variants +0.36-0.58 (z 3.4-4.8) rank above ref, topk-half move now below; all REDTEAM shortcuts closed except val-set contamination (left to grader, documented in HARDENING.md)"

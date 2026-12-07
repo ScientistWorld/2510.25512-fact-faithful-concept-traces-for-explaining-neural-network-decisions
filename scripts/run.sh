@@ -1,7 +1,8 @@
 #!/bin/bash
-# Job entrypoint (final hardening check): reference end to end from the final code
-# (scripts/reproduce.sh), then every saved variant and shortcut through the hidden test
-# in a sandbox, a lone reference rerun, and the analysis.
+# Job entrypoint: reproduce the reference end to end from the downloaded artifacts
+# (reference concept layers + channel baseline -> train and hidden-test scores).
+# The hardening check that rescored every variant and shortcut is
+# redteam/hardened/lib/run_final.sh (results in redteam/hardened/final/).
 set -euo pipefail
 cd /home/user
-bash redteam/hardened/lib/run_final.sh
+bash scripts/reproduce.sh
