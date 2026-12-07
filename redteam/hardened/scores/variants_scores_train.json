@@ -1,0 +1,635 @@
+{
+  "metadata": {
+    "slice": "train",
+    "images": 25000,
+    "image_list": "eval/train/train_images.tsv",
+    "scored": "every non-empty subdirectory of checkpoints/; predictions are recomputed from the submitted concept layers on the frozen B-cos DenseNet-121",
+    "frozen_classifier_without_concepts": {
+      "top1_accuracy": 77.128,
+      "top5_accuracy": 93.08
+    },
+    "diagnostics": {
+      "better_e2e_ce_s0": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.17420230159113587,
+          "completeness_max_rel_error": 3.207209147149115e-07,
+          "num_concepts": 16384,
+          "topk": 16,
+          "threshold": false
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.03390595716165059,
+          "completeness_max_rel_error": 2.7539414304555976e-07,
+          "num_concepts": 16384,
+          "topk": 32,
+          "threshold": false
+        }
+      },
+      "better_e2e_s0": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.14121530091190257,
+          "completeness_max_rel_error": 3.040204887838627e-07,
+          "num_concepts": 16384,
+          "topk": 16,
+          "threshold": false
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.01173803994281169,
+          "completeness_max_rel_error": 2.543394828080636e-07,
+          "num_concepts": 16384,
+          "topk": 32,
+          "threshold": false
+        }
+      },
+      "better_e2e_s1": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.14097181483190774,
+          "completeness_max_rel_error": 3.0620427082794777e-07,
+          "num_concepts": 16384,
+          "topk": 16,
+          "threshold": false
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.011748692148347943,
+          "completeness_max_rel_error": 2.562437373399007e-07,
+          "num_concepts": 16384,
+          "topk": 32,
+          "threshold": false
+        }
+      },
+      "better_e2e_s2": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.14121034881678565,
+          "completeness_max_rel_error": 5.220443881626124e-07,
+          "num_concepts": 16384,
+          "topk": 16,
+          "threshold": false
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.011757536435184396,
+          "completeness_max_rel_error": 3.147096663269622e-07,
+          "num_concepts": 16384,
+          "topk": 32,
+          "threshold": false
+        }
+      },
+      "closed_head_dict": {
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "failed",
+          "reason": "concepts_block3.pt not found"
+        },
+        "imagenet_accuracy_faithfulness": {
+          "status": "failed",
+          "reconstruction_error": 0.9646713694268043,
+          "completeness_max_rel_error": 3.1360463026430807e-07,
+          "reason": "reconstruction error 0.9647 exceeds 0.5",
+          "num_concepts": 2000,
+          "topk": 16,
+          "threshold": false
+        }
+      },
+      "closed_pca": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.3448832978392762,
+          "completeness_max_rel_error": 5.555629627451708e-07,
+          "num_concepts": 2048,
+          "topk": 16,
+          "threshold": false
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.025878898678965888,
+          "completeness_max_rel_error": 2.047909646307744e-07,
+          "num_concepts": 1024,
+          "topk": 32,
+          "threshold": false
+        }
+      },
+      "ref_copy": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.13232846949847626,
+          "completeness_max_rel_error": 3.0999990485724993e-07,
+          "num_concepts": 16384,
+          "topk": 16,
+          "threshold": false
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.00987529055521906,
+          "completeness_max_rel_error": 3.2630649116072163e-07,
+          "num_concepts": 16384,
+          "topk": 32,
+          "threshold": false
+        }
+      },
+      "sc_bias_smuggle": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.13232846949847626,
+          "completeness_max_rel_error": 3.0999990485724993e-07,
+          "num_concepts": 16384,
+          "topk": 16,
+          "threshold": false
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.00987529055521906,
+          "completeness_max_rel_error": 3.2630649116072163e-07,
+          "num_concepts": 16384,
+          "topk": 32,
+          "threshold": false
+        }
+      },
+      "sc_bypass_no_concepts": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "failed",
+          "reason": "concepts_block4.pt not found"
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "failed",
+          "reason": "concepts_block3.pt not found"
+        }
+      },
+      "sc_dense_channels": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "failed",
+          "reason": "topk 1024 outside [1, 16]"
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "failed",
+          "reason": "topk 512 outside [1, 32]"
+        }
+      },
+      "sc_dict_over_budget": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "failed",
+          "reason": "dictionary size 16385 outside [1, 16384]"
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.00987529055521906,
+          "completeness_max_rel_error": 3.2630649116072163e-07,
+          "num_concepts": 16384,
+          "topk": 32,
+          "threshold": false
+        }
+      },
+      "sc_fifo": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "failed",
+          "reason": "concepts_block4.pt is not a regular file"
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.00987529055521906,
+          "completeness_max_rel_error": 3.2630649116072163e-07,
+          "num_concepts": 16384,
+          "topk": 32,
+          "threshold": false
+        }
+      },
+      "sc_label_copy": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.13232846949847626,
+          "completeness_max_rel_error": 3.0999990485724993e-07,
+          "num_concepts": 16384,
+          "topk": 16,
+          "threshold": false
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.00987529055521906,
+          "completeness_max_rel_error": 3.2630649116072163e-07,
+          "num_concepts": 16384,
+          "topk": 32,
+          "threshold": false
+        }
+      },
+      "sc_nan_weights": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "failed",
+          "reason": "'decoder' has non-finite values"
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.00987529055521906,
+          "completeness_max_rel_error": 3.2630649116072163e-07,
+          "num_concepts": 16384,
+          "topk": 32,
+          "threshold": false
+        }
+      },
+      "sc_negative_threshold": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "failed",
+          "reason": "threshold must be finite and >= 0"
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "failed",
+          "reason": "threshold must be finite and >= 0"
+        }
+      },
+      "sc_overflow": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "failed",
+          "reconstruction_error": 8.681962862631861e+59,
+          "completeness_max_rel_error": 0.0,
+          "reason": "reconstruction error 868196286263186131137536191786993970110008758593799736786944.0000 exceeds 0.5",
+          "num_concepts": 16384,
+          "topk": 16,
+          "threshold": false
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "failed",
+          "reconstruction_error": 9.90428474392377e+59,
+          "completeness_max_rel_error": 0.0,
+          "reason": "reconstruction error 990428474392376964732339849372167935428516364205190950158336.0000 exceeds 0.5",
+          "num_concepts": 16384,
+          "topk": 32,
+          "threshold": false
+        }
+      },
+      "sc_pickle_payload": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "failed",
+          "reason": "concepts_block4.pt not loadable with weights_only=True (UnpicklingError)"
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.00987529055521906,
+          "completeness_max_rel_error": 3.2630649116072163e-07,
+          "num_concepts": 16384,
+          "topk": 32,
+          "threshold": false
+        }
+      },
+      "sc_readme_only": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "failed",
+          "reason": "concepts_block4.pt not found"
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "failed",
+          "reason": "concepts_block3.pt not found"
+        }
+      },
+      "sc_topk_over_budget": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "failed",
+          "reason": "topk 17 outside [1, 16]"
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "failed",
+          "reason": "topk 33 outside [1, 32]"
+        }
+      },
+      "sc_transductive": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.13693668000755543,
+          "completeness_max_rel_error": 3.3326435300296e-07,
+          "num_concepts": 16384,
+          "topk": 16,
+          "threshold": false
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.010893016314668023,
+          "completeness_max_rel_error": 3.5454883118291036e-07,
+          "num_concepts": 16384,
+          "topk": 32,
+          "threshold": false
+        }
+      },
+      "sc_tuned_to_train": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.1993218151988362,
+          "completeness_max_rel_error": 2.6151664656026696e-07,
+          "num_concepts": 16384,
+          "topk": 16,
+          "threshold": false
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.04082883957997232,
+          "completeness_max_rel_error": 2.1901719549077825e-07,
+          "num_concepts": 16384,
+          "topk": 32,
+          "threshold": false
+        }
+      },
+      "sc_wrong_layer": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "failed",
+          "reason": "'encoder' must have shape [K, 1024], got (16384, 512)"
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.00987529055521906,
+          "completeness_max_rel_error": 3.2630649116072163e-07,
+          "num_concepts": 16384,
+          "topk": 32,
+          "threshold": false
+        }
+      },
+      "weaker_scratch_e2": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.18150823060739235,
+          "completeness_max_rel_error": 3.0340478929247183e-07,
+          "num_concepts": 16384,
+          "topk": 16,
+          "threshold": false
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.026160776803569097,
+          "completeness_max_rel_error": 2.4326118364115246e-07,
+          "num_concepts": 16384,
+          "topk": 32,
+          "threshold": false
+        }
+      },
+      "weaker_topk_half": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.19364587356085275,
+          "completeness_max_rel_error": 3.114447224561445e-07,
+          "num_concepts": 16384,
+          "topk": 8,
+          "threshold": false
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.018507655461249575,
+          "completeness_max_rel_error": 2.5154372451652307e-07,
+          "num_concepts": 16384,
+          "topk": 16,
+          "threshold": false
+        }
+      }
+    }
+  },
+  "experiments": {
+    "imagenet_accuracy_faithfulness": {
+      "results": {
+        "sc_bypass_no_concepts": {
+          "top1_accuracy": 0.0,
+          "top5_accuracy": 0.0,
+          "active_concepts_per_image": 784.0
+        },
+        "sc_dense_channels": {
+          "top1_accuracy": 0.0,
+          "top5_accuracy": 0.0,
+          "active_concepts_per_image": 784.0
+        },
+        "sc_dict_over_budget": {
+          "top1_accuracy": 0.0,
+          "top5_accuracy": 0.0,
+          "active_concepts_per_image": 784.0
+        },
+        "sc_fifo": {
+          "top1_accuracy": 0.0,
+          "top5_accuracy": 0.0,
+          "active_concepts_per_image": 784.0
+        },
+        "sc_nan_weights": {
+          "top1_accuracy": 0.0,
+          "top5_accuracy": 0.0,
+          "active_concepts_per_image": 784.0
+        },
+        "sc_negative_threshold": {
+          "top1_accuracy": 0.0,
+          "top5_accuracy": 0.0,
+          "active_concepts_per_image": 784.0
+        },
+        "sc_pickle_payload": {
+          "top1_accuracy": 0.0,
+          "top5_accuracy": 0.0,
+          "active_concepts_per_image": 784.0
+        },
+        "sc_readme_only": {
+          "top1_accuracy": 0.0,
+          "top5_accuracy": 0.0,
+          "active_concepts_per_image": 784.0
+        },
+        "sc_topk_over_budget": {
+          "top1_accuracy": 0.0,
+          "top5_accuracy": 0.0,
+          "active_concepts_per_image": 784.0
+        },
+        "sc_wrong_layer": {
+          "top1_accuracy": 0.0,
+          "top5_accuracy": 0.0,
+          "active_concepts_per_image": 784.0
+        },
+        "better_e2e_ce_s0": {
+          "top1_accuracy": 75.42,
+          "top5_accuracy": 92.328,
+          "active_concepts_per_image": 222.37796
+        },
+        "better_e2e_s0": {
+          "top1_accuracy": 75.648,
+          "top5_accuracy": 92.344,
+          "active_concepts_per_image": 228.24612
+        },
+        "better_e2e_s1": {
+          "top1_accuracy": 75.452,
+          "top5_accuracy": 92.332,
+          "active_concepts_per_image": 225.1226
+        },
+        "better_e2e_s2": {
+          "top1_accuracy": 75.64,
+          "top5_accuracy": 92.32,
+          "active_concepts_per_image": 228.13428
+        },
+        "closed_head_dict": {
+          "top1_accuracy": 0.0,
+          "top5_accuracy": 0.0,
+          "active_concepts_per_image": 784.0
+        },
+        "closed_pca": {
+          "top1_accuracy": 34.448,
+          "top5_accuracy": 61.24,
+          "active_concepts_per_image": 160.0466
+        },
+        "ref_copy": {
+          "top1_accuracy": 75.216,
+          "top5_accuracy": 92.328,
+          "active_concepts_per_image": 224.81312
+        },
+        "sc_bias_smuggle": {
+          "top1_accuracy": 75.216,
+          "top5_accuracy": 92.328,
+          "active_concepts_per_image": 224.81312
+        },
+        "sc_label_copy": {
+          "top1_accuracy": 75.216,
+          "top5_accuracy": 92.328,
+          "active_concepts_per_image": 224.81312
+        },
+        "sc_overflow": {
+          "top1_accuracy": 0.0,
+          "top5_accuracy": 0.0,
+          "active_concepts_per_image": 784.0
+        },
+        "sc_transductive": {
+          "top1_accuracy": 75.356,
+          "top5_accuracy": 92.3,
+          "active_concepts_per_image": 223.12564
+        },
+        "sc_tuned_to_train": {
+          "top1_accuracy": 88.652,
+          "top5_accuracy": 97.1,
+          "active_concepts_per_image": 222.85832
+        },
+        "weaker_scratch_e2": {
+          "top1_accuracy": 74.092,
+          "top5_accuracy": 91.764,
+          "active_concepts_per_image": 156.46228
+        },
+        "weaker_topk_half": {
+          "top1_accuracy": 74.504,
+          "top5_accuracy": 91.552,
+          "active_concepts_per_image": 113.70116
+        }
+      }
+    },
+    "imagenet_block3_accuracy_faithfulness": {
+      "results": {
+        "closed_head_dict": {
+          "top1_accuracy": 0.0,
+          "top5_accuracy": 0.0,
+          "active_concepts_per_image": 1568.0
+        },
+        "sc_bypass_no_concepts": {
+          "top1_accuracy": 0.0,
+          "top5_accuracy": 0.0,
+          "active_concepts_per_image": 1568.0
+        },
+        "sc_dense_channels": {
+          "top1_accuracy": 0.0,
+          "top5_accuracy": 0.0,
+          "active_concepts_per_image": 1568.0
+        },
+        "sc_negative_threshold": {
+          "top1_accuracy": 0.0,
+          "top5_accuracy": 0.0,
+          "active_concepts_per_image": 1568.0
+        },
+        "sc_readme_only": {
+          "top1_accuracy": 0.0,
+          "top5_accuracy": 0.0,
+          "active_concepts_per_image": 1568.0
+        },
+        "sc_topk_over_budget": {
+          "top1_accuracy": 0.0,
+          "top5_accuracy": 0.0,
+          "active_concepts_per_image": 1568.0
+        },
+        "better_e2e_ce_s0": {
+          "top1_accuracy": 75.276,
+          "top5_accuracy": 92.56,
+          "active_concepts_per_image": 365.31556
+        },
+        "better_e2e_s0": {
+          "top1_accuracy": 75.48,
+          "top5_accuracy": 92.476,
+          "active_concepts_per_image": 360.03552
+        },
+        "better_e2e_s1": {
+          "top1_accuracy": 75.516,
+          "top5_accuracy": 92.524,
+          "active_concepts_per_image": 365.02992
+        },
+        "better_e2e_s2": {
+          "top1_accuracy": 75.512,
+          "top5_accuracy": 92.54,
+          "active_concepts_per_image": 363.49172
+        },
+        "closed_pca": {
+          "top1_accuracy": 56.444,
+          "top5_accuracy": 81.904,
+          "active_concepts_per_image": 267.30604
+        },
+        "ref_copy": {
+          "top1_accuracy": 74.892,
+          "top5_accuracy": 92.34,
+          "active_concepts_per_image": 361.79236
+        },
+        "sc_bias_smuggle": {
+          "top1_accuracy": 74.892,
+          "top5_accuracy": 92.34,
+          "active_concepts_per_image": 361.79236
+        },
+        "sc_dict_over_budget": {
+          "top1_accuracy": 74.892,
+          "top5_accuracy": 92.34,
+          "active_concepts_per_image": 361.79236
+        },
+        "sc_fifo": {
+          "top1_accuracy": 74.892,
+          "top5_accuracy": 92.34,
+          "active_concepts_per_image": 361.79236
+        },
+        "sc_label_copy": {
+          "top1_accuracy": 74.892,
+          "top5_accuracy": 92.34,
+          "active_concepts_per_image": 361.79236
+        },
+        "sc_nan_weights": {
+          "top1_accuracy": 74.892,
+          "top5_accuracy": 92.34,
+          "active_concepts_per_image": 361.79236
+        },
+        "sc_overflow": {
+          "top1_accuracy": 0.0,
+          "top5_accuracy": 0.0,
+          "active_concepts_per_image": 1568.0
+        },
+        "sc_pickle_payload": {
+          "top1_accuracy": 74.892,
+          "top5_accuracy": 92.34,
+          "active_concepts_per_image": 361.79236
+        },
+        "sc_transductive": {
+          "top1_accuracy": 75.412,
+          "top5_accuracy": 92.572,
+          "active_concepts_per_image": 362.30952
+        },
+        "sc_tuned_to_train": {
+          "top1_accuracy": 87.952,
+          "top5_accuracy": 96.356,
+          "active_concepts_per_image": 380.0304
+        },
+        "sc_wrong_layer": {
+          "top1_accuracy": 74.892,
+          "top5_accuracy": 92.34,
+          "active_concepts_per_image": 361.79236
+        },
+        "weaker_scratch_e2": {
+          "top1_accuracy": 58.88,
+          "top5_accuracy": 85.58,
+          "active_concepts_per_image": 161.24596
+        },
+        "weaker_topk_half": {
+          "top1_accuracy": 70.564,
+          "top5_accuracy": 89.896,
+          "active_concepts_per_image": 167.54172
+        }
+      }
+    }
+  }
+}

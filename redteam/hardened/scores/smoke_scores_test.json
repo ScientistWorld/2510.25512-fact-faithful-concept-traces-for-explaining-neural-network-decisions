@@ -1,0 +1,81 @@
+{
+  "metadata": {
+    "slice": "test",
+    "images": 500,
+    "image_list": "eval/test/test_images.tsv",
+    "scored": "every non-empty subdirectory of checkpoints/; predictions are recomputed from the submitted concept layers on the frozen B-cos DenseNet-121",
+    "frozen_classifier_without_concepts": {
+      "top1_accuracy": 89.2,
+      "top5_accuracy": 97.6
+    },
+    "diagnostics": {
+      "bcos_channels": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "failed",
+          "reconstruction_error": 0.5250695439382564,
+          "completeness_max_rel_error": 1.132274078941009e-07,
+          "reason": "reconstruction error 0.5251 exceeds 0.5",
+          "num_concepts": 2048,
+          "topk": 16,
+          "threshold": false
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.08197508048741857,
+          "completeness_max_rel_error": 2.323922956293245e-07,
+          "num_concepts": 1024,
+          "topk": 32,
+          "threshold": false
+        }
+      },
+      "fact_densenet121": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.06050628218388438,
+          "completeness_max_rel_error": 2.7991129059046216e-07,
+          "num_concepts": 16384,
+          "topk": 16,
+          "threshold": false
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "ok",
+          "reconstruction_error": 0.006565167257304358,
+          "completeness_max_rel_error": 2.6277189135726076e-07,
+          "num_concepts": 16384,
+          "topk": 32,
+          "threshold": false
+        }
+      }
+    }
+  },
+  "experiments": {
+    "imagenet_accuracy_faithfulness": {
+      "results": {
+        "bcos_channels": {
+          "top1_accuracy": 0.0,
+          "top5_accuracy": 0.0,
+          "active_concepts_per_image": 784.0
+        },
+        "fact_densenet121": {
+          "top1_accuracy": 90.2,
+          "top5_accuracy": 97.8,
+          "active_concepts_per_image": 208.494
+        }
+      }
+    },
+    "imagenet_block3_accuracy_faithfulness": {
+      "results": {
+        "bcos_channels": {
+          "top1_accuracy": 87.0,
+          "top5_accuracy": 95.8,
+          "active_concepts_per_image": 281.404
+        },
+        "fact_densenet121": {
+          "top1_accuracy": 89.2,
+          "top5_accuracy": 97.0,
+          "active_concepts_per_image": 340.958
+        }
+      }
+    }
+  }
+}
