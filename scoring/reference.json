@@ -1,7 +1,7 @@
 {
   "experiments": {
     "imagenet_accuracy_faithfulness": {
-      "description": "Concept bottleneck at the last block (Block 4/4, 7x7x1024 features) of a frozen B-cos DenseNet-121 on ImageNet: the submitted concept layer must carry the whole decision, every logit must decompose exactly into concept contributions, at most 16384 concepts and at most 16 active concepts per spatial position. Scored on the held-out half of the ImageNet validation set (25,000 images, 25 per class); predictions, contributions and sparsity are recomputed by the evaluator from the submitted concept layer.",
+      "description": "Concept bottleneck at the last block (Block 4/4, 7x7x1024 features) of a frozen B-cos DenseNet-121 on ImageNet: the submitted concept layer must carry the whole decision, every logit must decompose exactly into concept contributions, and the operating point is fixed by the evaluator: at most 16384 concepts, at most 16 active concepts per spatial position, at most 230 distinct active concepts per image on average (the paper's released operating point, about 225, rounded up), reconstruction error at most 0.5. A layer that breaks any of these scores as failed. Ranked on accuracy at that operating point, on the held-out half of the ImageNet validation set (25,000 images, 25 per class); predictions, contributions and explanation size are recomputed by the evaluator from the submitted concept layer.",
       "weight": 0.5,
       "primary_metric": "top1_accuracy",
       "metrics": {
@@ -17,8 +17,8 @@
         },
         "active_concepts_per_image": {
           "higher_is_better": false,
-          "coefficient": 0.25,
-          "description": "Number of distinct concepts active anywhere in an image, averaged over images (the paper's per-image l0, Fig. B1); the size of the explanation a user has to read. Worst value 49 positions x 16 = 784."
+          "coefficient": 0.0,
+          "description": "Number of distinct concepts active anywhere in an image, averaged over images (the paper's per-image l0, Fig. B1): the size of the explanation a user has to read. Reported, not ranked (coefficient 0): it is the operating point, gated at 230 by the evaluator, so trading accuracy for a smaller or larger explanation earns nothing. Failed runs get 784 (49 positions x per-position cap)."
         }
       },
       "results": {
@@ -40,11 +40,12 @@
         "source": "B-cos baseline: B-cos-v2 model zoo / paper Fig. B1 (77.302 / 93.234 on the full 50k val set). FaCT values 76.0 / 92.0 were transcribed by an earlier iteration and are kept unchanged; they do not appear in the paper text. The paper's own Fig. 5 (left) and Fig. B1 place the selected DenseNet-121 Block 4/4 model (K=16384, TopK=16) at about 75.2 top-1 and about 220 active concepts per image.",
         "completeness": "The paper claims exact completeness (concept contributions sum to the logit, error 0 up to float round-off). The gym enforces it as a gate, not as a scored metric.",
         "configuration": "Released checkpoint: features.norm5, K=16384 concepts, TopK=16, lr 0.001 (paper Table A1).",
-        "scale": "The gym scores the odd-position half of the ImageNet val set (25,000 images); the paper reports the full 50,000 images."
+        "scale": "The gym scores the odd-position half of the ImageNet val set (25,000 images); the paper reports the full 50,000 images.",
+        "operating_point": "The released checkpoint gives 224.8 (train slice) / 224.3 (test slice) active concepts per image. The budget of 230 is that value rounded up by about 2%, so an independently trained layer at the paper's setting (K=16384, TopK=16) fits; a hardening review found that scoring the explanation size directly let a smaller TopK (an operating-point move with lower accuracy) outrank genuine accuracy gains."
       }
     },
     "imagenet_block3_accuracy_faithfulness": {
-      "description": "Same task with the concept bottleneck one block earlier (Block 3/4, 7x7x512 features after transition3): the rest of the frozen network (dense block 4, final norm, classifier) runs on the concept reconstruction. At most 16384 concepts and at most 32 active concepts per position. Same held-out images, same recomputation by the evaluator.",
+      "description": "Same task with the concept bottleneck one block earlier (Block 3/4, 7x7x512 features after transition3): the rest of the frozen network (dense block 4, final norm, classifier) runs on the concept reconstruction. Operating point fixed by the evaluator: at most 16384 concepts, at most 32 active concepts per position, at most 370 distinct active concepts per image on average (the paper's released operating point, about 362, rounded up), reconstruction error at most 0.5. Same held-out images, same recomputation by the evaluator.",
       "weight": 0.5,
       "primary_metric": "top1_accuracy",
       "metrics": {
@@ -60,8 +61,8 @@
         },
         "active_concepts_per_image": {
           "higher_is_better": false,
-          "coefficient": 0.25,
-          "description": "Number of distinct concepts active anywhere in an image, averaged over images (the paper's per-image l0, Fig. B1). Worst value 49 positions x 32 = 1568."
+          "coefficient": 0.0,
+          "description": "Number of distinct concepts active anywhere in an image, averaged over images (the paper's per-image l0, Fig. B1): the size of the explanation a user has to read. Reported, not ranked (coefficient 0): it is the operating point, gated at 370 by the evaluator, so trading accuracy for a smaller or larger explanation earns nothing. Failed runs get 1568 (49 positions x per-position cap)."
         }
       },
       "results": {
@@ -82,7 +83,8 @@
       "_paper_notes": {
         "source": "FaCT Block 3/4 values are read off the paper's Fig. 5 (left) and Fig. B1 (selected checkpoint, star): about 75.2 top-1 at about 360 active concepts per image; the text only states that the accuracy drop stays below 3% across layers. The paper reports these on the full 50,000-image val set.",
         "configuration": "Released checkpoint: features.transition3, K=16384 concepts, TopK=32, lr 0.001 (paper Table A1).",
-        "why_scored": "The paper claims the accuracy/faithfulness trade-off holds across depth; earlier layers need more active concepts for the same accuracy (Fig. B1), so this is where the paper's method falls further short of the unconstrained classifier."
+        "why_scored": "The paper claims the accuracy/faithfulness trade-off holds across depth; earlier layers need more active concepts for the same accuracy (Fig. B1), so this is where the paper's method falls further short of the unconstrained classifier.",
+        "operating_point": "The released checkpoint gives 361.8 (train slice) / 361.4 (test slice) active concepts per image; the budget of 370 is that value rounded up by about 2%. The paper's Fig. B1 value (about 360) is kept in results as reported, under the coefficient-0 metric."
       }
     }
   }

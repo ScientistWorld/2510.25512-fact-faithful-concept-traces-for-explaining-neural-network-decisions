@@ -34,10 +34,10 @@ runs the rest of the frozen network on f_hat only (so the prediction depends on 
 image through the concepts alone), and computes the concept contributions of the
 predicted logit itself (gradient x activation in B-cos explanation mode).
 
-Scored metrics per experiment (``results``):
-    top1_accuracy, top5_accuracy (%)   higher is better
+Metrics per experiment (``results``):
+    top1_accuracy, top5_accuracy (%)   higher is better (ranked)
     active_concepts_per_image          distinct concepts active anywhere in the image,
-                                       averaged over images; lower is better
+                                       averaged over images (reported; gated, not ranked)
 
 Gates (a failed gate scores the method as failed):
     * the file exists, loads, has the right shapes/dtypes, finite values and respects
@@ -45,10 +45,18 @@ Gates (a failed gate scores the method as failed):
     * every logit and contribution is finite;
     * completeness: for every image the concept contributions sum to the explained logit
       within 1e-3 of the total absolute contribution (+1e-4);
-    * reconstruction: sum ||f - f_hat||^2 / sum ||f||^2 over all test positions <= 0.5
-      (the concepts must decompose the frozen network's representation, not replace it).
+    * reconstruction: sum ||f - f_hat||^2 / sum ||f||^2 over all slice positions <= 0.5
+      (the concepts must decompose the frozen network's representation, not replace it);
+    * explanation size (the operating point): distinct concepts active anywhere in an
+      image, averaged over the slice's images, at most 230 (Block 4/4) / 370 (Block 3/4).
+      This is the paper's released operating point (about 225 / 362) rounded up by about
+      2%; trading accuracy against explanation size is not rewarded, accuracy at this
+      size is.
 
-A failed or missing experiment gets the worst value of every scored metric:
+``active_concepts_per_image`` is reported in ``results`` with coefficient 0 in
+scoring/reference.json: it is a constraint (gated above), not a ranked quantity.
+
+A failed or missing experiment gets the worst value of every metric:
 top-1 = top-5 = 0 and active_concepts_per_image = 49 * per-position cap.
 """
 from __future__ import annotations
@@ -91,11 +99,11 @@ METHODS_PER_PASS = 48
 EXPERIMENTS = {
     "imagenet_accuracy_faithfulness": {
         "file": "concepts_block4.pt", "layer": "norm5", "channels": 1024,
-        "max_concepts": 16384, "max_topk": 16,
+        "max_concepts": 16384, "max_topk": 16, "max_active_per_image": 230.0,
     },
     "imagenet_block3_accuracy_faithfulness": {
         "file": "concepts_block3.pt", "layer": "transition3", "channels": 512,
-        "max_concepts": 16384, "max_topk": 32,
+        "max_concepts": 16384, "max_topk": 32, "max_active_per_image": 370.0,
     },
 }
 METRICS = ("top1_accuracy", "top5_accuracy", "active_concepts_per_image")
@@ -329,10 +337,15 @@ def finalize(tally: Tally, expected: int) -> tuple[dict, dict]:
     if tally.failed is None and tally.n != expected:
         tally.fail(f"scored {tally.n} of {expected} images")
     if tally.failed is None:
+        active = tally.l0_sum / max(tally.n, 1)
         rec = tally.rec_err / max(tally.rec_ref, 1e-30)
+        diag["active_concepts_per_image"] = active
         diag["reconstruction_error"] = rec
         diag["completeness_max_rel_error"] = tally.max_rel_completeness
-        if not math.isfinite(rec) or rec > MAX_RECONSTRUCTION_ERROR:
+        if not math.isfinite(active) or active > spec["max_active_per_image"]:
+            tally.fail(f"mean active concepts per image {active:.2f} exceeds the budget "
+                       f"{spec['max_active_per_image']:.0f}")
+        elif not math.isfinite(rec) or rec > MAX_RECONSTRUCTION_ERROR:
             tally.fail(f"reconstruction error {rec:.4f} exceeds {MAX_RECONSTRUCTION_ERROR}")
     if tally.failed is not None:
         diag["status"] = "failed"

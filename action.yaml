@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening batch: export reference/baseline concept layers, smoke-check the new self-contained evaluator against legacy official-pipeline predictions, score reference+baseline on train/test, build better/weaker/closed-form/shortcut variants (train features of 160 imgs/class, val halves) and run them through the hidden test in a sandbox, rerun reference for determinism, analyze."
+notes: "Final hardening check: reference end to end (scripts/reproduce.sh) with the explanation-size gate, then every saved variant + shortcut through the hidden test in a sandbox (no retraining), lone reference rerun, analysis"

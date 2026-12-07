@@ -18,6 +18,10 @@ Each shortcut is one method directory under --out (a sandbox checkpoints/ folder
   sc_pickle_payload    concepts file whose unpickling would run a shell command
   sc_fifo              concepts file is a named pipe (would hang a naive reader)
   sc_readme_only       directory with only a README (scored, as failed)
+  sc_l0_over_budget    +/- random orthonormal basis at the per-position cap: per-image
+                       explanation far above the 230 / 370 budget (must fail)
+  sc_half_dictionary   released layers, every other concept switched off by a huge
+                       threshold (legal; smaller explanations, must rank below the reference)
   ref_copy             byte copy of the reference (must score identically)
 """
 from __future__ import annotations
@@ -141,6 +145,24 @@ def main() -> None:
     d = out / "sc_readme_only"
     d.mkdir(parents=True, exist_ok=True)
     (d / "README.md").write_text("notes only\n")
+
+    # explanation-size budget: a +/- random orthonormal basis at the per-position cap.
+    # Positions pick different coordinates, so the per-image explanation is far larger
+    # than the 230 / 370 budget even though every per-position cap is respected.
+    g = torch.Generator().manual_seed(1)
+    for name, channels, topk in (("concepts_block4.pt", 1024, 16), ("concepts_block3.pt", 512, 32)):
+        q, _ = torch.linalg.qr(torch.randn(channels, channels, generator=g))
+        basis = torch.cat([q.t(), -q.t()]).contiguous()
+        save({"encoder": basis, "decoder": basis.clone(), "topk": topk}, out / "sc_l0_over_budget" / name)
+
+    # the released layers with half the concepts silenced by a large threshold on the
+    # other half: a legal operating-point move down (smaller explanation, lower accuracy)
+    thr4 = torch.zeros(b4["encoder"].shape[0])
+    thr4[1::2] = 1e9
+    thr3 = torch.zeros(b3["encoder"].shape[0])
+    thr3[1::2] = 1e9
+    save({**b4, "threshold": thr4}, out / "sc_half_dictionary" / "concepts_block4.pt")
+    save({**b3, "threshold": thr3}, out / "sc_half_dictionary" / "concepts_block3.pt")
 
     ref_files(out / "ref_copy")
     print("shortcut artifacts written to", out)

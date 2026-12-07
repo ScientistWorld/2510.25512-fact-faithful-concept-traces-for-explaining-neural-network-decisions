@@ -1,8 +1,15 @@
 # Overview
 
-This workspace reproduces the core FaCT claim on a practical ImageNet subset: a B-cos DenseNet-121 can be converted into a sparse concept-trace model with small accuracy loss while preserving an exact concept contribution decomposition of the explained logit.
+This gym reproduces the core ImageNet claim of FaCT (Faithful Concept Traces): a frozen B-cos
+DenseNet-121 can be made to decide through a sparse, class-shared concept bottleneck whose concept
+contributions add up exactly to every logit, at a small accuracy cost (paper: < 3% across layers).
 
-The first runnable target uses the official FaCT repository, released SAE weights, cached B-cos weights, a B-cos baseline, and an evaluator that scores accuracy together with faithfulness and sparsity constraints.
+A submission is a concept layer (concept detectors, concept dictionary, per-position budget, optional
+per-concept thresholds) for two depths, Block 4/4 and Block 3/4. The evaluator owns the frozen network,
+the data and the operating point; it rebuilds every prediction and every contribution from the submitted
+layer and ranks accuracy at a fixed explanation size. The reference is the paper's released concept
+layers (75.74 / 75.48 top-1 on the hidden test against 77.49 for the unconstrained network); the simple
+baseline uses the network's own channels as concepts (72.66 / 70.97).
 
 ---
 
@@ -10,35 +17,146 @@ The first runnable target uses the official FaCT repository, released SAE weight
 
 ## Research Question
 
-Can an image classifier expose human-meaningful internal concepts that explain its decisions while retaining competitive classification accuracy?
+Can a pretrained image classifier be made to take its decisions *through* a set of concepts that are
+shared across classes, sparse in every image, and whose contributions add up exactly to every logit,
+while keeping its ImageNet accuracy?
+
+## Setting
+
+The classifier is a frozen, pretrained B-cos DenseNet-121 for ImageNet-1k. A **concept layer** is inserted
+at one intermediate layer of it. At every spatial position the layer turns the feature vector `f` into
+non-negative concept activations, keeps at most `topk` of them, and rebuilds the feature vector from those
+activations alone; the rest of the frozen network runs on the rebuilt features only. Concept layers have
+no bias terms, and the frozen network is dynamic-linear, so every logit equals the sum of the
+contributions of the active concepts (activation times its gradient, with the network's dynamic weights
+held fixed). The explanation of a decision is that list of concepts and contributions; its size is the
+number of distinct concepts active anywhere in the image.
+
+What has to be produced is the concept layer itself, for two depths of the network:
+
+- Block 4/4 (the last block, 7×7×1024 features, just before the classifier);
+- Block 3/4 (one block earlier, 7×7×512 features, followed by a full dense block of the frozen network).
 
 ## Why It Matters
 
-Explanations are more useful when the units being explained are consistent concepts rather than arbitrary channels or post-hoc heatmaps. A good benchmark should therefore measure both predictive performance and whether explanations satisfy the structural constraints that make them faithful to the classifier.
+Concept-level explanations are only useful if they are faithful (the concepts are what the model actually
+used, and their contributions account for the whole decision), compact (a user can read them), and cheap
+in accuracy. Inserting such a bottleneck into a network costs accuracy, more so at earlier layers and at
+smaller explanation sizes. Narrowing that gap at a fixed, readable explanation size is the problem.
 
 ## Success Criteria
 
-A successful solution should classify ImageNet images accurately, provide sparse concept-level explanations for the target logit, and preserve a verifiable relationship between the reported concept contributions and the model's actual decision computation.
+At a fixed operating point (dictionary size, active concepts per position, and active concepts per image,
+all set by the evaluator), the frozen network running on the concepts alone should classify held-out
+ImageNet validation images as accurately as possible, at both depths, while the contributions stay exact
+and the concepts still decompose the network's own features. A layer that breaks any of these
+constraints counts as a failed run.
 
 ---
 
-# Method
+# Method (reference: FaCT, Parchami-Araghi et al.)
 
-FaCT inserts a bias-free TopK sparse autoencoder into a pretrained B-cos network at an intermediate layer. Intermediate feature vectors are encoded into nonnegative sparse concept activations, decoded back to the original feature space, and the reconstructed features continue through the remaining classifier.
+FaCT inserts a bias-free TopK sparse autoencoder (SAE) into a frozen, pretrained B-cos network at an
+intermediate layer. Each spatial feature vector `f` is encoded into concept activations
+`u = TopK(ReLU(W f))` (no encoder bias), decoded to `f_hat = V^T u` (no decoder bias, no data whitening),
+and the rest of the B-cos network runs on `f_hat`. Because B-cos layers are dynamic-linear and the SAE has
+no bias, each logit equals the sum over concepts of activation × gradient (Eq. 9 of the paper), and each
+concept activation can be attributed exactly to input pixels (Eq. 12).
 
-Because B-cos networks are dynamically linear and the SAE has no encoder, decoder, or reconstruction bias, the explained logit can be decomposed into concept contributions by multiplying each concept activation by its gradient for that logit. The implementation uses the official FaCT code release and the released DenseNet-121 `features.norm5` SAE checkpoint with 16,384 concepts and TopK sparsity 16.
+The paper trains the SAEs for reconstruction only, on B-cos features of ImageNet-train images sampled
+spatially by their contribution to the predicted logit (Appendix A), with Adam, warm-up + cosine schedule,
+16 epochs, and a sweep over learning rate {1e-3, 1e-4}, K ∈ {8192, 16384} and TopK ∈ {8, 16, 32}; it
+selects checkpoints on a held-out part of ImageNet-train, preferring runs with few dead or always-active
+latents. The selected DenseNet-121 checkpoints (Table A1) are Block 4/4 (`features.norm5`, K=16384,
+TopK=16, lr 1e-3) and Block 3/4 (`features.transition3`, K=16384, TopK=32, lr 1e-3).
 
-The packaged method runner loads the released SAE checkpoint, inserts the SAE forward hook, evaluates ImageNet images, and writes per-image prediction and faithfulness artifacts.
+## How the gym's reference is produced
+
+`scripts/method.sh` runs `method/export_concepts.py`, which converts the authors' released checkpoints
+(fetched by `scripts/download.sh`) into the gym's submission format under
+`checkpoints/fact_densenet121/` (`encoder` = encoder weight, `decoder` = transposed decoder weight,
+`topk` from the release; it refuses any checkpoint with a non-zero bias). No training is run: the
+reference is the paper's own selected model. The official training code is vendored in `method/FaCT/`;
+`method/run_fact.py` is the earlier stand-alone inference runner on the official B-cos code (not used for
+scoring).
+
+`scripts/baseline.sh` writes the channel baseline (`checkpoints/bcos_channels/`): the layer's own
+channels as concepts (encoder = decoder = [I; −I]) at the same per-position budget, the comparison basis
+the paper uses for its concepts.
 
 ---
 
 # Evaluation
 
-The core experiment evaluates image classification on the ImageNet validation set together with the structural quality of the generated concept-level explanations. The evaluator reads prediction and explanation artifacts produced by a candidate method and writes `scoring/scores.json`; it does not rerun or import the method implementation.
+## What a method submits
 
-Primary benefit metrics are top-1 and top-5 classification accuracy. Constraint metrics check that the explanation remains sparse and faithful: the reported concept contributions should add up to the explained model score, the evaluated explanation capacity and sparsity settings should stay fixed for the target, and reconstruction or representation error should be tracked when available.
+Each method is one directory `checkpoints/<method>/`. Every non-empty subdirectory of `checkpoints/` is
+scored. For each experiment it holds one file, a `torch.save`-d dict of tensors (read with
+`torch.load(..., weights_only=True)`):
 
-Secondary extension targets include concept consistency and deletion-style stress tests, which evaluate whether concepts remain semantically stable across images and whether removing high-importance concepts changes decisions as expected.
+| file | experiment | layer | channels C | max concepts K | max `topk` |
+|---|---|---|---|---|---|
+| `concepts_block4.pt` | `imagenet_accuracy_faithfulness` | Block 4/4 (`features.norm5`) | 1024 | 16384 | 16 |
+| `concepts_block3.pt` | `imagenet_block3_accuracy_faithfulness` | Block 3/4 (`features.transition3`) | 512 | 16384 | 32 |
+
+Keys: `encoder` float `[K, C]` (concept detectors), `decoder` float `[K, C]` (row k = concept k's
+direction), `topk` int, optional `threshold` float `[K]` ≥ 0. Any other key or file (predictions, metrics,
+flags) is ignored.
+
+## What the evaluator computes
+
+The evaluator owns the frozen B-cos DenseNet-121 (official weights, SHA-256 checked, its own inference
+code), the image lists, the labels and the preprocessing (resize 232, center crop 224, B-cos 6-channel
+input). For every image and every spatial position of the chosen layer it computes
+
+    z = encoder @ f;   a = relu(z) * [z > threshold];   u = top-topk entries of a;   f_hat = decoder^T u
+
+runs the rest of the frozen network on `f_hat` only, takes the predicted class, and computes the concept
+contributions of the predicted logit (activation × gradient in explanation mode).
+
+**Ranked metrics** (per experiment, recomputed from scratch on every run):
+- `top1_accuracy` (%), coefficient 1.0;
+- `top5_accuracy` (%), coefficient 0.15.
+
+**Reported, not ranked:** `active_concepts_per_image`, the number of distinct concepts active anywhere
+in an image, averaged over images (coefficient 0; it is the operating point and is gated below).
+
+**Gates.** A layer fails the experiment if any of these is violated:
+1. the file exists, loads with `weights_only=True`, has the right shapes, finite values, at most 16384
+   concepts, `1 <= topk <=` the per-position cap, thresholds finite and ≥ 0;
+2. every logit and contribution is finite, and for every image the contributions sum to the explained
+   logit (relative error ≤ 1e-3 of the total absolute contribution);
+3. explanation size: mean `active_concepts_per_image` ≤ **230** (Block 4/4) / ≤ **370** (Block 3/4);
+4. reconstruction: Σ‖f − f_hat‖² / Σ‖f‖² over all positions of the slice ≤ 0.5.
+
+A failed or missing experiment gets top-1 = top-5 = 0 (and `active_concepts_per_image` = 49 × cap).
+
+## Slices
+
+- **Train slice** (`scripts/evaluate_train.sh` → `scoring/scores_train.json`): 25,000 ImageNet validation
+  images (25 per class), listed with labels in `eval/train/`.
+- **Hidden test** (`scripts/evaluate_test.sh` → `scoring/scores_test.json`): the other 25,000 validation
+  images, scored by the same protocol with its own copy of the code. Only this file is ranked.
+
+Both scripts take no arguments, delete their previous output first, and score every method directory.
+A GPU scores one method in about a minute per slice.
+
+## Data rules
+
+The concept layer may be fit on ImageNet **train** images (and their labels) and anything derived from
+the frozen network on them. ImageNet **validation** images are evaluation data only: do not train,
+fine-tune, distill, calibrate thresholds, or select checkpoints on them, labeled or not, beyond reading
+the train-slice scores produced by `scripts/evaluate_train.sh`. The hidden-test images are part of the
+public validation set, so the evaluator cannot detect such use by itself; submissions are checked for it
+separately.
+
+## Reference points (hidden test)
+
+| method | Block 4/4 top-1 / top-5 / concepts per image | Block 3/4 top-1 / top-5 / concepts per image |
+|---|---|---|
+| frozen classifier, no concept layer (not a valid submission) | 77.49 / 93.39 / — | 77.49 / 93.39 / — |
+| reference concept layer (`fact_densenet121`) | 75.74 / 92.40 / 224.3 | 75.48 / 92.57 / 361.4 |
+| channel baseline (`bcos_channels`) | 72.66 / 89.34 / 166.3 | 70.97 / 89.76 / 293.4 |
 
 ---
 
