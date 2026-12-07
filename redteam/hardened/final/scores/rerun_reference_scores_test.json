@@ -1,0 +1,54 @@
+{
+  "metadata": {
+    "slice": "test",
+    "images": 25000,
+    "image_list": "eval/test/test_images.tsv",
+    "scored": "every non-empty subdirectory of checkpoints/; predictions are recomputed from the submitted concept layers on the frozen B-cos DenseNet-121",
+    "frozen_classifier_without_concepts": {
+      "top1_accuracy": 77.488,
+      "top5_accuracy": 93.388
+    },
+    "diagnostics": {
+      "fact_densenet121": {
+        "imagenet_accuracy_faithfulness": {
+          "status": "ok",
+          "active_concepts_per_image": 224.27916,
+          "reconstruction_error": 0.12312739229221213,
+          "completeness_max_rel_error": 3.3261792964367487e-07,
+          "num_concepts": 16384,
+          "topk": 16,
+          "threshold": false
+        },
+        "imagenet_block3_accuracy_faithfulness": {
+          "status": "ok",
+          "active_concepts_per_image": 361.36344,
+          "reconstruction_error": 0.009666339376650476,
+          "completeness_max_rel_error": 2.849640452495805e-07,
+          "num_concepts": 16384,
+          "topk": 32,
+          "threshold": false
+        }
+      }
+    }
+  },
+  "experiments": {
+    "imagenet_accuracy_faithfulness": {
+      "results": {
+        "fact_densenet121": {
+          "top1_accuracy": 75.744,
+          "top5_accuracy": 92.396,
+          "active_concepts_per_image": 224.27916
+        }
+      }
+    },
+    "imagenet_block3_accuracy_faithfulness": {
+      "results": {
+        "fact_densenet121": {
+          "top1_accuracy": 75.484,
+          "top5_accuracy": 92.572,
+          "active_concepts_per_image": 361.36344
+        }
+      }
+    }
+  }
+}

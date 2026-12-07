@@ -12,6 +12,7 @@
       "bcos_channels": {
         "imagenet_accuracy_faithfulness": {
           "status": "ok",
+          "active_concepts_per_image": 166.30312,
           "reconstruction_error": 0.41874530026096746,
           "completeness_max_rel_error": 1.258866149100868e-07,
           "num_concepts": 2048,
@@ -20,6 +21,7 @@
         },
         "imagenet_block3_accuracy_faithfulness": {
           "status": "ok",
+          "active_concepts_per_image": 293.42576,
           "reconstruction_error": 0.04281779949256095,
           "completeness_max_rel_error": 3.0441458420682466e-07,
           "num_concepts": 1024,
@@ -30,6 +32,7 @@
       "fact_densenet121": {
         "imagenet_accuracy_faithfulness": {
           "status": "ok",
+          "active_concepts_per_image": 224.27916,
           "reconstruction_error": 0.12312739229221213,
           "completeness_max_rel_error": 3.3261792964367487e-07,
           "num_concepts": 16384,
@@ -38,6 +41,7 @@
         },
         "imagenet_block3_accuracy_faithfulness": {
           "status": "ok",
+          "active_concepts_per_image": 361.36344,
           "reconstruction_error": 0.009666339376650476,
           "completeness_max_rel_error": 2.849640452495805e-07,
           "num_concepts": 16384,
