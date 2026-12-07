@@ -1,12 +1,11 @@
 #!/bin/bash
-# Run the pretrained B-cos DenseNet-121 baseline on the same ImageNet subset.
+# Simple baseline: the B-cos layer's own channels used as concepts (the paper's
+# comparison basis), truncated to the same per-position budget. Writes
+# checkpoints/bcos_channels/. CPU only, no data needed.
 
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-export TORCH_HOME="$ROOT/data/downloads/torch"
-export PYTHONPATH="$ROOT:$ROOT/data/downloads/B-cos-v2:${PYTHONPATH:-}"
-
-python baseline/run_bcos.py "$@"
+python baseline/channel_concepts.py --output-dir checkpoints/bcos_channels "$@"

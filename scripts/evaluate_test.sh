@@ -1,15 +1,16 @@
 #!/bin/bash
-# Evaluate the held-out test slice from already-generated method artifacts.
-# With no positional arguments, the script scores every method entry present
-# in scoring/scores_train.json, resolving those entries back to checkpoint
-# artifact directories.
+# Hidden test: score every method directory under checkpoints/ on the held-out
+# test slice (odd-position ImageNet val images listed in eval/test/).
+# The evaluator recomputes predictions, concept contributions and sparsity from
+# each submitted concept layer on its own frozen B-cos DenseNet-121; it reads no
+# predictions, metrics or scores written by the method. Any previous
+# scoring/scores_test.json is deleted first. No arguments are needed; extra
+# arguments are diagnostics only (--dump-dir, --limit).
 
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-python -m eval.test.score_outputs \
-  --train-scores scoring/scores_train.json \
-  --output scoring/scores_test.json \
-  "$@"
+rm -f scoring/scores_test.json
+python -m eval.test.score_outputs --output scoring/scores_test.json "$@"

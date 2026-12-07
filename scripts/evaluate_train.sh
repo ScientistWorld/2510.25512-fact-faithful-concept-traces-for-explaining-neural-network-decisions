@@ -1,13 +1,14 @@
 #!/bin/bash
-# Evaluate the visible train slice from already-generated method artifacts.
-# With no positional arguments, every checkpoints/* artifact directory with
-# metrics.json and predictions.jsonl is scored.
+# Train slice: score every method directory under checkpoints/ on the visible
+# train slice (even-position ImageNet val images listed in eval/train/), with
+# the same protocol as the hidden test. Writes scoring/scores_train.json.
+# No arguments are needed; extra arguments are diagnostics only
+# (--dump-dir, --limit).
 
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-python -m eval.train.score_outputs \
-  --output scoring/scores_train.json \
-  "$@"
+rm -f scoring/scores_train.json
+python -m eval.train.score_outputs --output scoring/scores_train.json "$@"

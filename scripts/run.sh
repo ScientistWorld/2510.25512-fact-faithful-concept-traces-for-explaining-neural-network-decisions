@@ -1,9 +1,6 @@
 #!/bin/bash
-# Job entrypoint for the train/test evaluation split.
-
+# Job entrypoint (hardening batch): reference + baseline from the final code,
+# gym scores, better/weaker/closed-form/shortcut variants through the hidden test.
 set -euo pipefail
-
 cd /home/user
-
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
+bash redteam/hardened/lib/run_hardening.sh
